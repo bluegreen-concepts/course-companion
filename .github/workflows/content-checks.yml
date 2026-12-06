@@ -33,5 +33,6 @@ jobs:
             --accept 200,206,429
             --exclude "^https://claude\\.ai/"
             --exclude "^https://github\\.com/bluegreen-concepts/course-companion"
+            --exclude "^https://github\\.com/signup"
             "**/*.md"
           fail: true

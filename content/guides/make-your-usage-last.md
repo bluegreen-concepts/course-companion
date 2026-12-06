@@ -1,6 +1,6 @@
 # Make your Claude usage last
 
-Claude Pro gives you a set amount of use that refills every five hours, with a possible weekly limit too. Most students never hit it if they work in short, focused sessions. Students who hit it usually have one very long conversation going. This page explains why, and the habits that make your allowance stretch.
+Claude Pro gives you a set amount of use that refills every five hours, plus a weekly limit. Short, focused sessions make it last much longer than one very long conversation. This page explains why, and the habits that make your allowance stretch.
 
 ## Tokens and context, in plain words
 
@@ -26,4 +26,4 @@ So the main habit is: **keep conversations short and focused, and start fresh of
 
 See [I used up my Claude usage and hit a wall](../troubleshooting/usage-limit-reached.md).
 
-*Sources: [About Claude's Pro plan usage](https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage). Last checked: December 2026.*
+*Sources: [How usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices). Last checked: December 2026.*

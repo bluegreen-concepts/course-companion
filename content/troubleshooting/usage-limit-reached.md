@@ -6,7 +6,7 @@ Claude says you've **reached your usage limit**, tells you when it will reset, o
 
 ## Why it happens
 
-Claude Pro includes a set amount of use. It's measured in **tokens** (small pieces of text: roughly, every word you send, every word Claude writes, and every file it reads). Your allowance refills every **five hours**, and there can also be a **weekly** limit. Chat at claude.ai and the Code tab share the same allowance.
+Claude Pro includes a set amount of use. It's measured in **tokens** (small pieces of text: roughly, every word you send, every word Claude writes, and every file it reads). Your allowance refills every **five hours**, and there is also a **weekly** limit. Chat at claude.ai and the Code tab share the same allowance.
 
 Long conversations use up the allowance much faster than short ones, because Claude re-reads the whole conversation each time you send a message. See [Make your Claude usage last](../guides/make-your-usage-last.md).
 
@@ -21,4 +21,4 @@ Long conversations use up the allowance much faster than short ones, because Cla
 
 In **Settings → Usage** you can turn on **usage credits**, which lets you keep working after the limit, paid per use at standard rates. It costs extra money, and the course doesn't require it. If you turn it on, **set a monthly spend limit** first. Upgrading to the Max plan is another option, and also not required.
 
-*Sources: [About Claude's Pro plan usage](https://support.claude.com/en/articles/8324991-about-claude-s-pro-plan-usage), [usage credits](https://support.claude.com/en/articles/12429409). Last checked: December 2026.*
+*Sources: [How usage and length limits work](https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work), [Usage limit best practices](https://support.claude.com/en/articles/9797557-usage-limit-best-practices), [usage credits](https://support.claude.com/en/articles/12429409). Last checked: December 2026.*
