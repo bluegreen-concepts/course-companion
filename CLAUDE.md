@@ -1,0 +1,30 @@
+# Writing guide for the course companion
+
+This repository is read by non-technical students in PSYCH 350VC, *Creating Digital Experiences with AI*. Many have never opened a terminal. Write for them.
+
+## Voice
+
+- Plain language. If a technical word is needed, use it and explain it in the same sentence the first time ("a **folder**, which holds files").
+- Short steps, one action each. Number them.
+- After each step that can fail, add a **You're done when** line describing exactly what the student should see. This mirrors the course's "what, where, and how you'll know it worked" prompting habit.
+- Use the exact button, menu and error text in **bold** or `code`, so students can match it on screen.
+- Reassure without being cute. "This is normal" is fine; jokes age badly.
+- Use the course's vocabulary lists (browser, file, folder, path, terminal, LLM, prompt, local, Git, repo, commit…) and don't introduce engineering words the course hasn't reached yet.
+
+## Accuracy
+
+- Claude, GitHub and operating systems change their screens often. Link to the official page for anything that might move, and put a "Last checked" date at the bottom of each setup page.
+- Don't invent error messages. A troubleshooting page should be based on something a student or tester actually saw, or on the vendor's own troubleshooting docs. Mark anything not yet seen in testing with "Not yet confirmed in a dry run".
+
+## Course rules the content must follow
+
+- Projects are front end only. No logins, back ends or databases.
+- Sites deploy to GitHub Pages or Cloudflare Pages.
+- Students use the **Claude Desktop app** (the **Code** tab) on a **Claude Pro** plan, which each student buys.
+
+## Structure
+
+- `content/setup/`: one page per setup path.
+- `content/guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
+- `content/troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `content/troubleshooting/README.md`.
+- `prompts/`: text students paste into Claude. Keep these self-contained; students may paste them before anything else works.
