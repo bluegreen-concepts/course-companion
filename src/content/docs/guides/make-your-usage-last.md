@@ -1,4 +1,6 @@
-# Make your Claude usage last
+---
+title: "Make your Claude usage last"
+---
 
 Claude Pro gives you a set amount of use that refills every five hours, plus a weekly limit. Short, focused sessions make it last much longer than one very long conversation. This page explains why, and the habits that make your allowance stretch.
 

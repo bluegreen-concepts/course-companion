@@ -1,4 +1,6 @@
-# A "403" error in the Code tab
+---
+title: "A \"403\" error in the Code tab"
+---
 
 ## What you see
 

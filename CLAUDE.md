@@ -24,7 +24,11 @@ This repository is read by non-technical students in PSYCH 350VC, *Creating Digi
 
 ## Structure
 
-- `content/setup/`: one page per setup path.
-- `content/guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
-- `content/troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `content/troubleshooting/README.md`.
+Every page lives under `src/content/docs/` and becomes a page on the website (built with Astro Starlight; see the README).
+
+- Each page starts with a `title` in its front matter instead of a `#` heading. Starlight shows the title as the page heading.
+- Link between pages with relative links to the `.md` file (`../setup/mac.md`), so the links work both on GitHub and on the website.
+- `setup/`: one page per setup path.
+- `guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
+- `troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `troubleshooting/index.md`.
 - `prompts/`: text students paste into Claude. Keep these self-contained; students may paste them before anything else works.

@@ -1,6 +1,10 @@
-# Windows setup (session 1)
+---
+title: "Windows setup (session 1)"
+sidebar:
+  order: 3
+---
 
-We'll do this together in class. Go one step at a time and check the **You're done when** line before moving on. If a step doesn't match what you see, look in [Troubleshooting](../troubleshooting/README.md) or ask.
+We'll do this together in class. Go one step at a time and check the **You're done when** line before moving on. If a step doesn't match what you see, look in [Troubleshooting](../troubleshooting/index.md) or ask.
 
 Before you start: you've done [Get ready for session 1](before-session-1.md), so you have a GitHub account and Claude Pro.
 
@@ -52,7 +56,7 @@ Why not Documents? On many Windows computers, Documents is synced to OneDrive, w
 
 ## 6. Paste the course setup prompt
 
-1. Open the [course setup prompt](../../prompts/setup-prompt.md), and copy the whole prompt block.
+1. Open the [course setup prompt](../prompts/setup-prompt.md), and copy the whole prompt block.
 2. Paste it into Claude's prompt box and press **Enter**.
 3. Follow along. Claude will check your computer, explain each thing it does, and ask before running anything. Approve the steps it asks about.
 

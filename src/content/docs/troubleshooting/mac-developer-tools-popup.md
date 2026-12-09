@@ -1,4 +1,6 @@
-# Mac asks to install "command line developer tools"
+---
+title: "Mac asks to install \"command line developer tools\""
+---
 
 ## What you see
 

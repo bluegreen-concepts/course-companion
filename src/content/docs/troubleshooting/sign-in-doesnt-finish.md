@@ -1,4 +1,6 @@
-# Signing in doesn't finish
+---
+title: "Signing in doesn't finish"
+---
 
 ## What you see
 

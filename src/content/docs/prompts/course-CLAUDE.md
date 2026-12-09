@@ -1,4 +1,8 @@
-# Course instructions for Claude
+---
+title: "Course instructions for Claude"
+sidebar:
+  order: 6
+---
 
 This is a student project for PSYCH 350VC, *Creating Digital Experiences with AI*. The student is not a programmer and is learning how the web works by building a website with you.
 

@@ -1,4 +1,8 @@
-# No-install options (Chromebook, tablet, or a locked-down laptop)
+---
+title: "No-install options (Chromebook, tablet, or a locked-down laptop)"
+sidebar:
+  order: 4
+---
 
 The main course setup needs a Mac or Windows computer you can install apps on. If you don't have one, **tell the instructors before session 1** so we can plan with you. Options, best first:
 

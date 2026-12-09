@@ -1,4 +1,8 @@
-# Get ready for session 1
+---
+title: "Get ready for session 1"
+sidebar:
+  order: 1
+---
 
 Do these before the first class. It takes about 30 minutes, plus any pre-reading the self-assessment quiz gives you. Setting up your accounts now means session 1 is spent building, not resetting passwords.
 

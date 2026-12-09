@@ -1,4 +1,6 @@
-# I can't find the files Claude made
+---
+title: "I can't find the files Claude made"
+---
 
 ## What you see
 

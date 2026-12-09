@@ -1,4 +1,6 @@
-# I used up my Claude usage and hit a wall
+---
+title: "I used up my Claude usage and hit a wall"
+---
 
 ## What you see
 

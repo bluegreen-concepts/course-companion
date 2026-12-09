@@ -1,8 +1,10 @@
-# Troubleshooting
+---
+title: "Troubleshooting"
+---
 
 Find what you're seeing on screen, then open that page. Each page says why it happens and how to fix it, in plain words.
 
-If your problem isn't here: paste the exact error message into Claude and ask *"Explain this in plain words and tell me what to check first"*, then follow the [support ladder](../../README.md#something-went-wrong).
+If your problem isn't here: paste the exact error message into Claude and ask *"Explain this in plain words and tell me what to check first"*, then follow the [support ladder](../index.md#something-went-wrong).
 
 ## Installing and signing in
 

@@ -1,4 +1,6 @@
-# My project is inside OneDrive (or iCloud Drive)
+---
+title: "My project is inside OneDrive (or iCloud Drive)"
+---
 
 ## What you see
 

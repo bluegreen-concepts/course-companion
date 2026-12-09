@@ -1,4 +1,6 @@
-# What this course costs
+---
+title: "What this course costs"
+---
 
 | Item | Cost | Required? |
 |---|---|---|

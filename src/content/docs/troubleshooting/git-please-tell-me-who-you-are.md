@@ -1,4 +1,6 @@
-# Git says "Please tell me who you are"
+---
+title: "Git says \"Please tell me who you are\""
+---
 
 ## What you see
 
@@ -12,4 +14,4 @@ Every saved version in Git records who made it. Git doesn't know your name and e
 
 > Git says it doesn't know who I am. Please set my Git name to "Your Name" and my email to the email address I used for GitHub, then try again.
 
-Use the name you want shown on your work and the email address of your GitHub account. The [course setup prompt](../../prompts/setup-prompt.md) does this for you too.
+Use the name you want shown on your work and the email address of your GitHub account. The [course setup prompt](../prompts/setup-prompt.md) does this for you too.

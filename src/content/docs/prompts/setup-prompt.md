@@ -1,6 +1,10 @@
-# Course setup prompt
+---
+title: "Course setup prompt"
+sidebar:
+  order: 5
+---
 
-Paste everything inside the box below into Claude's **Code** tab, after you've opened your `my-site` folder (step 5 of the [Mac](../content/setup/mac.md) or step 6 of the [Windows](../content/setup/windows.md) guide).
+Paste everything inside the box below into Claude's **Code** tab, after you've opened your `my-site` folder (step 5 of the [Mac](../setup/mac.md) or step 6 of the [Windows](../setup/windows.md) guide).
 
 To copy it: hover over the box and click the copy icon in its top-right corner.
 
@@ -11,7 +15,7 @@ How to work with me during setup:
 - Before each step, tell me in one or two plain sentences what you're about to do and why. Define any technical word the first time you use it.
 - Ask before running any command, and do one step at a time.
 - Don't install anything except what's listed below. If something else seems needed, stop and tell me instead.
-- If a step fails, explain the error in plain words. Try at most one fix, then stop and tell me to check the course troubleshooting page: https://github.com/bluegreen-concepts/course-companion/blob/main/content/troubleshooting/README.md
+- If a step fails, explain the error in plain words. Try at most one fix, then stop and tell me to check the course troubleshooting page: https://github.com/bluegreen-concepts/course-companion/blob/main/src/content/docs/troubleshooting/index.md
 
 Steps:
 1. Tell me which operating system I'm on (Mac or Windows) and its version.

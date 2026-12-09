@@ -1,4 +1,6 @@
-# The Code tab asks me to upgrade
+---
+title: "The Code tab asks me to upgrade"
+---
 
 ## What you see
 
