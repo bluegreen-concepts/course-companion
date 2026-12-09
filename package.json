@@ -1,0 +1,15 @@
+{
+  "name": "course-companion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "marked": "18.4.1",
+    "marked-gfm-heading-id": "4.1.5",
+    "wrangler": "4.172.1"
+  }
+}

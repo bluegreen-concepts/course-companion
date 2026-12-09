@@ -45,3 +45,13 @@ This repository is also an example of a real project. In session 2 you'll learn 
 ## For instructors and contributors
 
 Writing guidelines for this repository are in [CLAUDE.md](CLAUDE.md). The plan for the companion (setup guide first, then a resource catalog, then a hosted course assistant) is in the course materials repository under `docs/companion-app/scope.md`.
+
+## How the website is built
+
+The website is made from the same Markdown files you can read here on GitHub.
+
+- `scripts/build.mjs` turns each Markdown page into an HTML page, using `site/template.html` and `site/style.css`. Plain HTML and CSS, no framework, the same kind of site you'll build in the course.
+- `npm run build` writes the finished website into a `_site` folder.
+- `.github/workflows/deploy.yml` runs the build on every pull request, and publishes `_site` to Cloudflare when changes land on `main`.
+
+For your own site you can skip the workflow: connect your GitHub repo in the Cloudflare dashboard and it publishes every time you push.
