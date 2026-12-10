@@ -18,4 +18,6 @@ Windows SmartScreen shows this for downloaded apps it hasn't seen often. It's a 
 
 If there's no **Run anyway** button, your computer is managed by an organisation that blocks installs. See [No-install options](../setup/no-install.md).
 
-*Not yet confirmed in a dry run.*
+:::caution[Not yet confirmed in a dry run]
+This page is based on the tool's own documentation and hasn't been seen on a student's computer yet. If what you see is different, tell the instructors.
+:::

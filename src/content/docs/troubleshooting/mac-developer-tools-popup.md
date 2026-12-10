@@ -18,4 +18,6 @@ Macs don't come with Git ready to use. Apple provides it in a free package calle
 
 If the pop-up never appeared or you closed it, ask Claude: *"Please check whether Git is installed, and if not, start the install of the Mac command line developer tools."*
 
-*Not yet confirmed in a dry run.*
+:::caution[Not yet confirmed in a dry run]
+This page is based on the tool's own documentation and hasn't been seen on a student's computer yet. If what you see is different, tell the instructors.
+:::

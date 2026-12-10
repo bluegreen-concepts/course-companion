@@ -21,4 +21,6 @@ Then in Claude's **Code** tab, use **Open folder…** again and pick the folder 
 
 Your work is still backed up once you put it on GitHub in session 2, so you don't lose anything by leaving cloud sync.
 
-*Not yet confirmed in a dry run.*
+:::caution[Not yet confirmed in a dry run]
+This page is based on the tool's own documentation and hasn't been seen on a student's computer yet. If what you see is different, tell the instructors.
+:::

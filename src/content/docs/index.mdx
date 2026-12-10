@@ -1,0 +1,76 @@
+---
+title: Course companion
+description: Setup, troubleshooting and help for PSYCH 350VC, Creating Digital Experiences with AI.
+template: splash
+hero:
+  tagline: Set up your computer and Claude, fix what goes wrong, and keep building. No coding knowledge needed.
+  actions:
+    - text: Get ready for session 1
+      link: /setup/before-session-1/
+      icon: right-arrow
+    - text: Something went wrong
+      link: /troubleshooting/
+      icon: warning
+      variant: minimal
+---
+
+import { Card, CardGrid, LinkCard, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+Help for students in **PSYCH 350VC, Creating Digital Experiences with AI**. Start at the top and go in order.
+
+## 1. Before session 1
+
+About 30 minutes: check your computer, make a GitHub account and get Claude Pro.
+
+<LinkCard title="Get ready for session 1" description="The pre-course checklist. You don't need to install anything yet." href="/setup/before-session-1/" />
+
+## 2. In session 1: set up your computer
+
+Pick your computer. We'll go through it together in class.
+
+<Tabs syncKey="os">
+  <TabItem label="Mac" icon="apple">
+    <LinkCard title="Mac setup" description="Install the Claude app, make your website folder and build your first page." href="/setup/mac/" />
+  </TabItem>
+  <TabItem label="Windows" icon="seti:windows">
+    <LinkCard title="Windows setup" description="Install Git and the Claude app, make your website folder and build your first page." href="/setup/windows/" />
+  </TabItem>
+  <TabItem label="Something else" icon="laptop">
+    <LinkCard title="No-install options" description="For a Chromebook, a tablet, or a laptop you can't install apps on." href="/setup/no-install/" />
+  </TabItem>
+</Tabs>
+
+When the guide asks for it, you'll paste the [course setup prompt](/prompts/setup-prompt/) into Claude.
+
+## 3. Keep going
+
+<CardGrid>
+  <Card title="Make your usage last" icon="rocket">
+    Tokens and context in plain words, and habits that stretch your Pro allowance.
+    [Read the guide](/guides/make-your-usage-last/)
+  </Card>
+  <Card title="What this course costs" icon="information">
+    Claude Pro, free hosting, and the optional extras.
+    [See the costs](/guides/what-it-costs/)
+  </Card>
+</CardGrid>
+
+## Something went wrong?
+
+Go to [Troubleshooting](/troubleshooting/). It's organised by what you see on your screen, so you can match your error message.
+
+If you're still stuck, use the course support ladder, in this order:
+
+<Steps>
+
+1. **Claude**, with the course setup prompt. Paste the exact error message and ask it to explain in plain words.
+
+2. **The TA**, for setup and "IT" questions.
+
+3. **Dani**, for scope, mindset and "is this normal?" questions.
+
+4. **Seth**, for real technical blockers.
+
+</Steps>
+
+Stuck for more than about 20 minutes? Ask. Don't suffer in silence.

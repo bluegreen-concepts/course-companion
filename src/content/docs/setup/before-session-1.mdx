@@ -4,6 +4,8 @@ sidebar:
   order: 1
 ---
 
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+
 Do these before the first class. It takes about 30 minutes, plus any pre-reading the self-assessment quiz gives you. Setting up your accounts now means session 1 is spent building, not resetting passwords.
 
 You don't need to install anything yet. We'll do that together in session 1.
@@ -22,10 +24,18 @@ You need **a Mac or a Windows computer that you're allowed to install software o
 
 **How to check your version:**
 
-- **Mac:** click the Apple menu  in the top-left corner, then **About This Mac**. The name and number (for example, *macOS Sequoia 15.2*) is your version.
-- **Windows:** press the **Windows key**, type `winver`, and press **Enter**. A small window shows your version.
+<Tabs syncKey="os">
+  <TabItem label="Mac" icon="apple">
+    Click the Apple menu  in the top-left corner, then **About This Mac**. The name and number (for example, *macOS Sequoia 15.2*) is your version.
+  </TabItem>
+  <TabItem label="Windows" icon="seti:windows">
+    Press the **Windows key**, type `winver`, and press **Enter**. A small window shows your version.
+  </TabItem>
+</Tabs>
 
-**You're done when** you know your computer is on the "Yes" list. If it isn't, tell the instructors before session 1 so we can plan with you.
+:::tip[You're done when]{icon="approve-check-circle"}
+You know your computer is on the "Yes" list. If it isn't, tell the instructors before session 1 so we can plan with you.
+:::
 
 ## 2. Create a GitHub account
 
@@ -36,7 +46,9 @@ GitHub is where your website's files will live, and where it gets published. We 
 3. Use an email address you'll still have after the course ends.
 4. Finish the email verification step.
 
-**You're done when** you can sign in to github.com and see your username in the top-right corner. Write the username down; you'll need it in session 2.
+:::tip[You're done when]{icon="approve-check-circle"}
+You can sign in to github.com and see your username in the top-right corner. Write the username down; you'll need it in session 2.
+:::
 
 ## 3. Get Claude Pro
 
@@ -48,7 +60,9 @@ Claude is the AI assistant you'll build with all term. The course uses **Claude 
 
 The course runs for about two months, so budget for two months of Pro. You can cancel any time in your Claude settings after the course if you don't want to keep it.
 
-**You're done when** you're signed in at claude.ai and your plan shows as **Pro** (click your name or initials, then **Settings**, to check).
+:::tip[You're done when]{icon="approve-check-circle"}
+You're signed in at claude.ai and your plan shows as **Pro** (click your name or initials, then **Settings**, to check).
+:::
 
 ## 4. The rest of the pre-course checklist
 

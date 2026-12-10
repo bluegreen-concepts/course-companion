@@ -1,0 +1,8 @@
+/* Site-wide style tweaks on top of Starlight's theme. */
+
+/* "You're done when" boxes use the tip style. Make them green, like a check mark. */
+.starlight-aside--tip {
+  --sl-color-asides-text-accent: var(--sl-color-green-high);
+  --sl-color-asides-border: var(--sl-color-green);
+  background-color: var(--sl-color-green-low);
+}

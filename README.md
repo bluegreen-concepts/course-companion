@@ -2,7 +2,7 @@
 
 Help for students in **PSYCH 350VC, Creating Digital Experiences with AI**: setup guides, troubleshooting, and (coming soon) resources the instructors recommend.
 
-**Students: start at the [home page](src/content/docs/index.md).** Every page on the website is a Markdown file in this repository, so you can read them here on GitHub too.
+**Students: start at the [home page](src/content/docs/index.mdx).** Every page on the website is a Markdown file in this repository, so you can read them here on GitHub too.
 
 ## What's in this repository
 
