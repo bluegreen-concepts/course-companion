@@ -11,7 +11,7 @@ You don't need to know anything about code to use this. Start at the top.
    - [Mac setup](content/setup/mac.md)
    - [Windows setup](content/setup/windows.md)
    - [Chromebook, tablet, or a laptop you can't install things on](content/setup/no-install.md)
-3. **When you're asked for the setup prompt:** [course setup prompt](prompts/setup-prompt.md). Later, when a conversation goes in circles: [fresh start prompt](prompts/fresh-start.md).
+3. **When you're asked for the setup prompt:** [course setup prompt](prompts/setup-prompt.md). Later, when a conversation goes in circles: [fresh start prompt](prompts/fresh-start.md). When you're asked to choose something you don't understand: [decide with trade-offs](prompts/decide-with-trade-offs.md).
 4. **On your own, before session 4:** [Connect Figma to Claude](content/setup/figma.md). About 10 minutes.
 
 ## Guides
@@ -42,7 +42,7 @@ Stuck for more than about 20 minutes? Ask. Don't suffer in silence.
 | `content/setup/` | Step-by-step setup guides |
 | `content/troubleshooting/` | One page per problem, named by what you see |
 | `content/guides/` | Short explainers: usage and tokens, costs |
-| `prompts/` | The course setup prompt, the fresh start prompt, and the course instructions file Claude reads |
+| `prompts/` | Prompts to paste into Claude: setup, fresh start, decide with trade-offs, and the course instructions file Claude reads |
 
 This repository is also an example of a real project. In session 2 you'll learn what a repository, a commit and a pull request are; you can come back here and see them in action.
 
