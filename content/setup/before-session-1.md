@@ -13,6 +13,8 @@ AI tools have made it cheap and fast to build fake websites, fake ads and fake e
 - Slow down when something asks you to download, sign in, or pay. Check the web address in the bar at the top of your browser first.
 - If something feels off, stop and ask in the course chat or at the next session. Asking is never a bother.
 
+This applies to every tool in the course. Keep the list of official addresses handy: [Download and sign in only from official sites](../guides/download-safely.md).
+
 ## 1. Check your computer
 
 You need **a Mac or a Windows computer that you're allowed to install software on**.
@@ -36,7 +38,7 @@ You need **a Mac or a Windows computer that you're allowed to install software o
 
 GitHub is where your website's files will live, and where it gets published. We cover what it is in session 2; for now you only need an account.
 
-1. Go to [github.com/signup](https://github.com/signup).
+1. Go to [github.com/signup](https://github.com/signup). Check that the address bar starts with `https://github.com/`.
 2. Choose a **username** you'd be happy to put on a résumé. It will appear in your website's address if you publish with GitHub Pages (for example, `yourname.github.io`).
 3. Use an email address you'll still have after the course ends.
 4. Finish the email verification step.
@@ -47,7 +49,7 @@ GitHub is where your website's files will live, and where it gets published. We 
 
 Claude is the AI assistant you'll build with all term. The course uses **Claude Code**, which is part of Claude's paid plans. **The free plan does not include it.**
 
-1. Go to [claude.ai](https://claude.ai) and sign up or sign in.
+1. Go to [claude.ai](https://claude.ai) and sign up or sign in. Check that the address bar starts with `https://claude.ai/`.
 2. Upgrade to the **Pro** plan. See [claude.com/pricing](https://claude.com/pricing) for the current price (at the time of writing, $20 per month, or less per month if you pay for a year up front).
 3. Keep the email address and sign-in method you used (email link, Google, or Apple). You'll sign in the same way on your computer in session 1.
 

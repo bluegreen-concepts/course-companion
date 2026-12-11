@@ -8,7 +8,7 @@ Before you start: you've done [Get ready for session 1](before-session-1.md), so
 
 Git is the tool that saves versions of your work (session 2 is all about it). Claude also uses it on Windows to run commands. Installing it first avoids problems later.
 
-1. Go to [git-scm.com/downloads/win](https://git-scm.com/downloads/win) and download the installer for your computer (most people want the **64-bit** "x64" version).
+1. Go to [git-scm.com/downloads/win](https://git-scm.com/downloads/win) (check that the address bar starts with `https://git-scm.com/`, and see [Download and sign in only from official sites](../guides/download-safely.md)) and download the installer for your computer (most people want the **64-bit** "x64" version).
 2. Run it. The installer asks a lot of questions; **the default answers are fine**. Keep clicking **Next**, then **Install**.
 
 **You're done when** the installer says it has finished.
@@ -19,7 +19,7 @@ Git is the tool that saves versions of your work (session 2 is all about it). Cl
 
 Get Claude Desktop from Anthropic's own page: [claude.com/download](https://claude.com/download). **Do not search for "Claude download" and click a result.** Look-alike sites show up in search results and can offer a fake installer.
 
-Before you click Download, look at the address bar. It should start with `https://claude.com/` or `https://claude.ai/`. If it says anything else, even something close (extra words, dashes, or a different ending like `.app` or `.net`), close the tab.
+Before you click Download, look at the address bar. It should start with `https://claude.com/` or `https://claude.ai/`. If it says anything else, even something close (extra words, dashes, or a different ending like `.app` or `.net`), close the tab. The same rule applies to every tool in the course: [Download and sign in only from official sites](../guides/download-safely.md).
 
 1. Open [claude.com/download](https://claude.com/download) and check the address bar.
 2. Choose the **Windows** download. If the page offers a **Windows (arm64)** option, pick it only if your laptop has a Snapdragon / ARM processor. (Not sure? Open **Settings → System → About** and look at **System type**: "x64-based" means the normal download.)
@@ -31,7 +31,7 @@ Before you click Download, look at the address bar. It should start with `https:
 
 To double-check it's the real app: open **Settings → Apps → Installed apps** and find **Claude**. It should list **Anthropic, PBC** as the publisher.
 
-**If you already clicked a link that looked wrong:** don't run anything you downloaded from it. Delete the file, close the tab, and tell your instructor. If you typed a password on that page, change that password now.
+**If you already clicked a link that looked wrong:** see the steps in [Download and sign in only from official sites](../guides/download-safely.md).
 
 ## 3. Open the Code tab
 

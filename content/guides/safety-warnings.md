@@ -6,7 +6,7 @@ Claude can read files, change them and run commands on your computer. That's wha
 
 ## 0. The internet is trickier than it used to be
 
-Fake websites, ads and emails are now cheap to make and look just like the real thing, and some pay to sit at the top of search results. Use links from this course or type addresses yourself, treat **Sponsored** results with suspicion, and check the address bar before you download, sign in or pay. More in [Get ready for session 1](../setup/before-session-1.md#before-you-start-the-internet-is-trickier-than-it-used-to-be).
+Fake websites, ads and emails are now cheap to make and look just like the real thing, and some pay to sit at the top of search results. Use links from this course or type addresses yourself, treat **Sponsored** results with suspicion, and check the address bar before you download, sign in or pay. Official addresses for every course tool, and what to do after a bad click: [Download and sign in only from official sites](download-safely.md).
 
 ## 1. Read before you approve
 

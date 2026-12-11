@@ -18,6 +18,7 @@ You don't need to know anything about code to use this. Start at the top.
 
 - [Make your Claude usage last](content/guides/make-your-usage-last.md): tokens and context in plain words, and habits that stretch your Pro allowance.
 - [What this course costs](content/guides/what-it-costs.md)
+- [Download and sign in only from official sites](content/guides/download-safely.md): official addresses for every course tool.
 - [Safety warnings before you build](content/guides/safety-warnings.md): read after session 1.
 - [Is my work private?](content/guides/is-my-work-private.md)
 

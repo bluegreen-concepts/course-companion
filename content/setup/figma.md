@@ -9,6 +9,8 @@ Before you start, you need:
 - Claude set up on your computer (the [Mac](mac.md) or [Windows](windows.md) guide from session 1).
 - A Figma account on the **Education plan** (everyone in this course has one).
 
+Open Figma at `https://www.figma.com/` and sign in only there. Claude's Figma sign-in sends you to Figma's own page; check the address bar before typing your password. See [Download and sign in only from official sites](../guides/download-safely.md).
+
 ## 1. Keep your course files in your Education team
 
 Figma decides how much Claude can read based on **the team that owns the file**, not on you. Files in your Education team get plenty: about 200 reads a day. Files in a free **Starter** team, or in drafts that belong to one, get only 20 reads **a month**, which you'd use up in one evening.
