@@ -40,6 +40,12 @@
     </div>
     <p data-reading-done hidden>No pre-reading needed. You're ready for session 1.</p>
 
+    <details class="quiz-all-reading">
+      <summary>See all the pre-reading</summary>
+      <p>Everything on the pre-reading list, whatever your answers. Read any of it you like; only the items on your own list above are expected.</p>
+      <ul class="quiz-results" data-all-reading></ul>
+    </details>
+
     <h3>Last step: send your summary</h3>
     <ol>
       <li>Click <strong>Copy summary</strong>.</li>
@@ -138,13 +144,14 @@
     return mins ? `${h} ${mins} minutes` : h;
   }
 
-  function bundleItem(code: BundleCode) {
+  function bundleItem(code: BundleCode, onList = false) {
     const b = bundles[code] as (typeof bundles)[BundleCode] & { optional?: boolean };
     const li = document.createElement("li");
     const title = document.createElement("strong");
     title.textContent = b.title;
     li.append(title);
     const meta = [b.minutes ? `about ${formatMinutes(b.minutes)}` : "", b.optional ? "optional" : ""].filter(Boolean);
+    if (onList) meta.push("on your list");
     if (meta.length) li.append(document.createTextNode(` (${meta.join(", ")})`));
     const desc = document.createElement("p");
     desc.textContent = b.description;
@@ -184,6 +191,9 @@
     $("[data-reading]").replaceChildren(...reading.map(bundleItem));
     $("[data-reading-block]").hidden = reading.length === 0;
     $("[data-reading-done]").hidden = reading.length > 0;
+
+    const allReading = (Object.keys(bundles) as BundleCode[]).filter((c) => bundles[c].kind === "reading");
+    $("[data-all-reading]").replaceChildren(...allReading.map((c) => bundleItem(c, reading.includes(c))));
 
     const required = codes.filter((c) => !(bundles[c] as { optional?: boolean }).optional);
     const minutes = required.reduce((sum, c) => sum + bundles[c].minutes, 0);
@@ -353,6 +363,17 @@
     border-radius: 0.25rem;
     overflow-wrap: anywhere;
     user-select: all;
+  }
+  .quiz-all-reading {
+    margin-top: 1.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+  }
+  .quiz-all-reading summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--sl-color-white);
   }
   .quiz-copied {
     color: var(--sl-color-green-high);
