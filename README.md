@@ -12,6 +12,7 @@ You don't need to know anything about code to use this. Start at the top.
    - [Windows setup](content/setup/windows.md)
    - [Chromebook, tablet, or a laptop you can't install things on](content/setup/no-install.md)
 3. **When you're asked for the setup prompt:** [course setup prompt](prompts/setup-prompt.md).
+4. **On your own, before session 4:** [Connect Figma to Claude](content/setup/figma.md). About 10 minutes.
 
 ## Guides
 
