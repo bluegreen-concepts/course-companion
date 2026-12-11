@@ -18,6 +18,7 @@ If your problem isn't here: paste the exact error message into Claude and ask *"
 | What you see | Page |
 |---|---|
 | **Usage limit reached**, or Claude stops partway | [I used up my Claude usage and hit a wall](usage-limit-reached.md) |
+| Fixing one thing breaks another, or Claude goes in circles | [Claude keeps breaking my site](claude-keeps-breaking-my-site.md) |
 
 ## Files and folders
 
