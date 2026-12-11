@@ -17,6 +17,7 @@ You don't need to know anything about code to use this. Start at the top.
 
 - [Make your Claude usage last](content/guides/make-your-usage-last.md): tokens and context in plain words, and habits that stretch your Pro allowance.
 - [What this course costs](content/guides/what-it-costs.md)
+- [Where to host your site](content/guides/where-to-host.md): GitHub Pages, Cloudflare, Vercel and Netlify compared, including using your own domain.
 
 ## Something went wrong
 
