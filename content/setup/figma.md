@@ -22,7 +22,7 @@ Figma decides how much Claude can read based on **the team that owns the file**,
 
 ## 2. Add the Figma plugin in Claude
 
-A **plugin** is an add-on that gives Claude new abilities. Figma's plugin does two things at once: it lets Claude read your Figma files, and it teaches Claude Figma's own steps for turning a design into a page.
+A **plugin** is an add-on that gives Claude new abilities. Figma's plugin does two things at once: it lets Claude read your Figma files, and it teaches Claude Figma's own steps for turning a design into a page. (Curious how plugins, skills and MCP differ? Anthropic explains it well in [Extend Claude Code](https://code.claude.com/docs/en/features-overview).)
 
 1. Open the Claude Desktop app.
 2. Find **Plugins** in the left sidebar. (In some versions it's under **Customize**, then the **Plugins** tab.)
