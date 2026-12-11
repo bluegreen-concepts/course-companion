@@ -1,0 +1,361 @@
+---
+// The interactive readiness quiz. Questions and routing live in src/data/readiness-quiz.ts.
+// Everything runs in the student's browser; nothing is saved or sent.
+---
+
+<div class="quiz not-content" data-quiz>
+  <noscript>
+    <p>This quiz needs JavaScript turned on in your browser. If you can't turn it on, tell the instructors and they'll send you the questions another way.</p>
+  </noscript>
+
+  <section data-step="question" hidden>
+    <p class="quiz-progress" data-progress></p>
+    <form data-form>
+      <fieldset>
+        <legend tabindex="-1" data-prompt></legend>
+        <p class="quiz-detail" data-detail hidden></p>
+        <div class="quiz-options" data-options></div>
+      </fieldset>
+      <p class="quiz-hint" data-hint hidden>Pick an answer to go on. "I'm not sure" is a fine answer.</p>
+      <div class="quiz-buttons">
+        <button type="button" class="quiz-button secondary" data-back>Back</button>
+        <button type="submit" class="quiz-button">Next</button>
+      </div>
+    </form>
+  </section>
+
+  <section data-step="results" hidden>
+    <h2 tabindex="-1" data-results-heading>Your to-do list before session 1</h2>
+    <p data-total></p>
+
+    <div data-setup-block>
+      <h3>Setup</h3>
+      <ol class="quiz-results" data-setup></ol>
+    </div>
+    <p data-setup-done hidden>Your setup is done. Nice work.</p>
+
+    <div data-reading-block>
+      <h3>Pre-reading</h3>
+      <ol class="quiz-results" data-reading></ol>
+    </div>
+    <p data-reading-done hidden>No pre-reading needed. You're ready for session 1.</p>
+
+    <h3>Last step: send your summary</h3>
+    <ol>
+      <li>Click <strong>Copy summary</strong>.</li>
+      <li>Open the <strong>Readiness check</strong> survey in Canvas and paste it into the first box.</li>
+    </ol>
+    <div class="quiz-summary">
+      <code data-summary></code>
+      <button type="button" class="quiz-button" data-copy>Copy summary</button>
+    </div>
+    <p class="quiz-copied" data-copied role="status"></p>
+    <p>The summary tells the instructors which steps you have left, so they can help before class. It doesn't include your answers, and nothing is graded.</p>
+
+    <div class="quiz-buttons">
+      <button type="button" class="quiz-button secondary" data-back-results>Change my answers</button>
+      <button type="button" class="quiz-button secondary" data-restart>Start over</button>
+    </div>
+  </section>
+</div>
+
+<script>
+  import { bundles, firstQuestion, questions, type BundleCode } from "../data/readiness-quiz";
+
+  const SUMMARY_VERSION = "v1";
+  const root = document.querySelector<HTMLElement>("[data-quiz]")!;
+  const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const byId = new Map(questions.map((q) => [q.id, q]));
+
+  // The path the student has taken: question id and the answer they picked.
+  let path: { id: string; choice: number | null }[] = [{ id: firstQuestion, choice: null }];
+
+  const parts = [...new Set(questions.map((q) => q.part))];
+
+  function showStep(step: "question" | "results") {
+    root.querySelectorAll<HTMLElement>("[data-step]").forEach((el) => {
+      el.hidden = el.dataset.step !== step;
+    });
+  }
+
+  function renderQuestion(focus = true) {
+    const current = path.at(-1)!;
+    const q = byId.get(current.id)!;
+    const partIndex = parts.indexOf(q.part);
+    $("[data-progress]").textContent = `Part ${partIndex + 1} of ${parts.length}: ${q.part}`;
+    $("[data-prompt]").textContent = q.prompt;
+    const detail = $("[data-detail]");
+    detail.hidden = !q.detail;
+    detail.textContent = q.detail ?? "";
+    $("[data-hint]").hidden = true;
+
+    const options = $("[data-options]");
+    options.replaceChildren(
+      ...q.options.map((opt, i) => {
+        const label = document.createElement("label");
+        label.className = "quiz-option";
+        const input = document.createElement("input");
+        input.type = "radio";
+        input.name = "answer";
+        input.value = String(i);
+        input.checked = current.choice === i;
+        label.append(input, document.createTextNode(opt.label));
+        return label;
+      }),
+    );
+    $<HTMLButtonElement>("[data-back]").hidden = path.length === 1;
+    showStep("question");
+    if (focus) $("[data-prompt]").focus();
+  }
+
+  function computeResults() {
+    const picked = new Set<BundleCode>();
+    const flags = new Set<string>();
+    const tags: string[] = [];
+    for (const step of path) {
+      if (step.choice === null) continue;
+      const opt = byId.get(step.id)!.options[step.choice];
+      opt.adds?.forEach((code) => picked.add(code));
+      opt.flags?.forEach((f) => flags.add(f));
+      if (opt.tag) tags.push(opt.tag);
+    }
+    // Drop a small bundle when the bigger one that covers it is also picked.
+    const codes = [...picked].filter((code) => {
+      const coveredBy = (bundles[code] as { coveredBy?: BundleCode }).coveredBy;
+      return !(coveredBy && picked.has(coveredBy));
+    });
+    // Keep the order bundles are listed in the data file.
+    const order = Object.keys(bundles);
+    codes.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    return { codes, flags: [...flags], tags };
+  }
+
+  function formatMinutes(total: number) {
+    if (total < 60) return `${total} minutes`;
+    const hours = Math.floor(total / 60);
+    const mins = total % 60;
+    const h = `${hours} hour${hours > 1 ? "s" : ""}`;
+    return mins ? `${h} ${mins} minutes` : h;
+  }
+
+  function bundleItem(code: BundleCode) {
+    const b = bundles[code] as (typeof bundles)[BundleCode] & { optional?: boolean };
+    const li = document.createElement("li");
+    const title = document.createElement("strong");
+    title.textContent = b.title;
+    li.append(title);
+    const meta = [b.minutes ? `about ${formatMinutes(b.minutes)}` : "", b.optional ? "optional" : ""].filter(Boolean);
+    if (meta.length) li.append(document.createTextNode(` (${meta.join(", ")})`));
+    const desc = document.createElement("p");
+    desc.textContent = b.description;
+    li.append(desc);
+    if (b.links.length) {
+      const ul = document.createElement("ul");
+      for (const link of b.links) {
+        const a = document.createElement("a");
+        a.href = link.href;
+        a.textContent = link.text;
+        if (link.href.startsWith("http")) {
+          a.target = "_blank";
+          a.rel = "noopener";
+        }
+        const item = document.createElement("li");
+        item.append(a);
+        ul.append(item);
+      }
+      li.append(ul);
+    } else {
+      const soon = document.createElement("p");
+      soon.className = "quiz-soon";
+      soon.textContent = "Links coming soon. The instructors will add them before the course starts.";
+      li.append(soon);
+    }
+    return li;
+  }
+
+  function renderResults() {
+    const { codes, flags, tags } = computeResults();
+    const setup = codes.filter((c) => bundles[c].kind === "setup");
+    const reading = codes.filter((c) => bundles[c].kind === "reading");
+
+    $("[data-setup]").replaceChildren(...setup.map(bundleItem));
+    $("[data-setup-block]").hidden = setup.length === 0;
+    $("[data-setup-done]").hidden = setup.length > 0;
+    $("[data-reading]").replaceChildren(...reading.map(bundleItem));
+    $("[data-reading-block]").hidden = reading.length === 0;
+    $("[data-reading-done]").hidden = reading.length > 0;
+
+    const required = codes.filter((c) => !(bundles[c] as { optional?: boolean }).optional);
+    const minutes = required.reduce((sum, c) => sum + bundles[c].minutes, 0);
+    $("[data-total]").textContent = minutes
+      ? `Do these in order, setup first. The required steps take about ${formatMinutes(minutes)} in total. Optional ones are extra.`
+      : "You don't have anything required left to do. The optional items below are there if you're curious.";
+
+    const list = (xs: string[]) => (xs.length ? xs.join(" ") : "none");
+    $("[data-summary]").textContent =
+      `Readiness ${SUMMARY_VERSION} | Setup: ${list(setup)} | Reading: ${list(reading)} | Flags: ${list(flags)} | Notes: ${list(tags)}`;
+    $("[data-copied]").textContent = "";
+
+    showStep("results");
+    $("[data-results-heading]").focus();
+  }
+
+  $("[data-form]").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const checked = root.querySelector<HTMLInputElement>('input[name="answer"]:checked');
+    if (!checked) {
+      $("[data-hint]").hidden = false;
+      return;
+    }
+    const current = path.at(-1)!;
+    const q = byId.get(current.id)!;
+    const choice = Number(checked.value);
+    current.choice = choice;
+    const next = q.options[choice].next ?? q.next ?? "end";
+    if (next === "end") {
+      renderResults();
+    } else {
+      path.push({ id: next, choice: null });
+      renderQuestion();
+    }
+  });
+
+  $("[data-back]").addEventListener("click", () => {
+    path.pop();
+    renderQuestion();
+  });
+
+  $("[data-back-results]").addEventListener("click", () => renderQuestion());
+
+  $("[data-restart]").addEventListener("click", () => {
+    path = [{ id: firstQuestion, choice: null }];
+    renderQuestion();
+  });
+
+  $("[data-copy]").addEventListener("click", async () => {
+    const text = $("[data-summary]").textContent ?? "";
+    try {
+      await navigator.clipboard.writeText(text);
+      $("[data-copied]").textContent = "Copied. Now paste it into the Canvas survey.";
+    } catch {
+      $("[data-copied]").textContent = "Your browser didn't let us copy. Select the summary above and copy it yourself.";
+    }
+  });
+
+  renderQuestion(false);
+</script>
+
+<style is:global>
+  .quiz {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    margin-block: 1.5rem;
+  }
+  .quiz fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .quiz legend {
+    font-size: var(--sl-text-xl);
+    font-weight: 600;
+    color: var(--sl-color-white);
+    margin-bottom: 0.75rem;
+  }
+  .quiz h2 {
+    font-size: var(--sl-text-2xl);
+    color: var(--sl-color-white);
+  }
+  .quiz h3 {
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+    margin-top: 1.5rem;
+  }
+  .quiz p,
+  .quiz ol,
+  .quiz ul {
+    margin-block: 0.5rem;
+  }
+  .quiz-progress,
+  .quiz-soon {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .quiz-detail {
+    font-family: var(--__sl-font-mono);
+    background: var(--sl-color-gray-6);
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.25rem;
+    overflow-wrap: anywhere;
+  }
+  .quiz-options {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .quiz-option {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    cursor: pointer;
+  }
+  .quiz-option:has(input:checked) {
+    border-color: var(--sl-color-accent);
+    background: var(--sl-color-accent-low);
+  }
+  .quiz-option input {
+    margin-top: 0.3rem;
+    accent-color: var(--sl-color-accent);
+  }
+  .quiz-hint {
+    color: var(--sl-color-orange-high);
+  }
+  .quiz-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+  .quiz-button {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999rem;
+    border: 1px solid var(--sl-color-accent);
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    cursor: pointer;
+  }
+  .quiz-button.secondary {
+    background: transparent;
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-4);
+  }
+  .quiz-button[hidden] {
+    display: none;
+  }
+  .quiz-results > li {
+    margin-bottom: 1rem;
+  }
+  .quiz-summary {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .quiz-summary code {
+    flex: 1 1 20rem;
+    padding: 0.5rem 0.75rem;
+    background: var(--sl-color-gray-6);
+    border-radius: 0.25rem;
+    overflow-wrap: anywhere;
+    user-select: all;
+  }
+  .quiz-copied {
+    color: var(--sl-color-green-high);
+    min-height: 1.5em;
+  }
+</style>
