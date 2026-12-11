@@ -1,5 +1,9 @@
 # Writing guide for the course companion
 
+Course-wide rules for agents (settled decisions, sources, accuracy, issue tracking) are in AGENTS.md:
+
+@AGENTS.md
+
 This repository is read by non-technical students in PSYCH 350VC, *Creating Digital Experiences with AI*. Many have never opened a terminal. Write for them.
 
 ## Voice
