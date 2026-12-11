@@ -21,7 +21,7 @@ Look-alike websites are now cheap to make with AI. They copy a real company's pa
 | Figma | `https://www.figma.com/` |
 | Cloudflare | `https://dash.cloudflare.com/` or `https://www.cloudflare.com/` |
 
-Your own published site will have an address ending in `github.io` or `pages.dev`. That's normal: those are the hosting addresses.
+Your own published site will have an address ending in `github.io` or `workers.dev`. That's normal: those are the hosting addresses.
 
 ## After you install something
 
