@@ -4,6 +4,10 @@ Read this before session 2. It takes about 10 minutes.
 
 Claude can read files, change them and run commands on your computer. That's what makes it useful, and it's also why a few habits matter from the first day. None of this is meant to scare you. It's the same idea as locking your door: easy once it's a habit.
 
+## 0. The internet is trickier than it used to be
+
+Fake websites, ads and emails are now cheap to make and look just like the real thing, and some pay to sit at the top of search results. Use links from this course or type addresses yourself, treat **Sponsored** results with suspicion, and check the address bar before you download, sign in or pay. More in [Get ready for session 1](../setup/before-session-1.md#before-you-start-the-internet-is-trickier-than-it-used-to-be).
+
 ## 1. Read before you approve
 
 In the course setup, Claude's **permission mode** is set to **Manual**. That means Claude asks before it changes a file or runs a command, and you say yes or no.

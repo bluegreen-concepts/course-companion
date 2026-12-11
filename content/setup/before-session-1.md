@@ -4,6 +4,15 @@ Do these before the first class. It takes about 30 minutes, plus any pre-reading
 
 You don't need to install anything yet. We'll do that together in session 1.
 
+## Before you start: the internet is trickier than it used to be
+
+AI tools have made it cheap and fast to build fake websites, fake ads and fake emails that look just like the real thing. Scammers now copy real companies' pages almost perfectly, and some pay to appear at the top of search results. None of this means you should be afraid, but it does mean a few habits matter more than they used to:
+
+- Type the address yourself for sites you know, or use a link from this course, instead of clicking the first search result.
+- **Sponsored** or **Ad** at the top of search results is not a sign of trust. Anyone can buy that spot, including scammers.
+- Slow down when something asks you to download, sign in, or pay. Check the web address in the bar at the top of your browser first.
+- If something feels off, stop and ask in the course chat or at the next session. Asking is never a bother.
+
 ## 1. Check your computer
 
 You need **a Mac or a Windows computer that you're allowed to install software on**.

@@ -6,7 +6,7 @@ Before you start: you've done [Get ready for session 1](before-session-1.md), so
 
 ## 1. Install the Claude Desktop app
 
-1. Download the Mac app from the official page: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart) (choose **Download for macOS**).
+1. Download the Mac app from Anthropic's own page: [claude.com/download](https://claude.com/download). **Don't search for "Claude download" and click a result**: look-alike sites appear in search results and can offer a fake installer. Before you click Download, check that the address bar starts with `https://claude.com/` or `https://claude.ai/`. If it says anything else, close the tab.
 2. Open the downloaded file and drag **Claude** into your **Applications** folder.
 3. Open **Claude** from Applications. If your Mac asks whether you're sure you want to open an app downloaded from the internet, choose **Open**.
 4. Sign in with the **same account you upgraded to Pro**.

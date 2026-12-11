@@ -15,12 +15,23 @@ Git is the tool that saves versions of your work (session 2 is all about it). Cl
 
 ## 2. Install the Claude Desktop app
 
-1. Download the Windows app from the official page: [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart) (choose **Download for Windows**).
-2. Run the installer. If Windows shows a blue **Windows protected your PC** box, check that the publisher is Anthropic, then choose **More info → Run anyway**. See [Windows protected your PC](../troubleshooting/windows-protected-your-pc.md).
-3. Open **Claude** from the Start menu.
-4. Sign in with the **same account you upgraded to Pro**.
+### Download Claude Desktop only from Anthropic
+
+Get Claude Desktop from Anthropic's own page: [claude.com/download](https://claude.com/download). **Do not search for "Claude download" and click a result.** Look-alike sites show up in search results and can offer a fake installer.
+
+Before you click Download, look at the address bar. It should start with `https://claude.com/` or `https://claude.ai/`. If it says anything else, even something close (extra words, dashes, or a different ending like `.app` or `.net`), close the tab.
+
+1. Open [claude.com/download](https://claude.com/download) and check the address bar.
+2. Choose the **Windows** download. If the page offers a **Windows (arm64)** option, pick it only if your laptop has a Snapdragon / ARM processor. (Not sure? Open **Settings → System → About** and look at **System type**: "x64-based" means the normal download.)
+3. Run the installer, **Claude Setup.exe** (about 8 MB). If Windows shows a blue **Windows protected your PC** box, check that the publisher is Anthropic, then choose **More info → Run anyway**. See [Windows protected your PC](../troubleshooting/windows-protected-your-pc.md).
+4. Open **Claude** from the Start menu.
+5. Sign in with the **same account you upgraded to Pro**.
 
 **You're done when** the Claude app is open and signed in.
+
+To double-check it's the real app: open **Settings → Apps → Installed apps** and find **Claude**. It should list **Anthropic, PBC** as the publisher.
+
+**If you already clicked a link that looked wrong:** don't run anything you downloaded from it. Delete the file, close the tab, and tell your instructor. If you typed a password on that page, change that password now.
 
 ## 3. Open the Code tab
 
@@ -68,4 +79,4 @@ Ask Claude, in your own words, something like:
 
 ---
 
-*Last checked: December 2026, against [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart) and [Claude Code on Windows](https://code.claude.com/docs/en/setup). Screens change; if something here doesn't match, tell the instructors.*
+*Last checked: December 2026, against [Get started with the desktop app](https://code.claude.com/docs/en/desktop-quickstart) and [Claude Code on Windows](https://code.claude.com/docs/en/setup); download steps checked on a Windows 11 Home x64 laptop. Screens change; if something here doesn't match, tell the instructors.*
