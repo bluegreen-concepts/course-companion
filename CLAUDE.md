@@ -1,5 +1,9 @@
 # Writing guide for the course companion
 
+Course-wide rules for agents (settled decisions, sources, accuracy, issue tracking) are in AGENTS.md:
+
+@AGENTS.md
+
 This repository is read by non-technical students in PSYCH 350VC, *Creating Digital Experiences with AI*. Many have never opened a terminal. Write for them.
 
 ## Voice
@@ -19,7 +23,7 @@ This repository is read by non-technical students in PSYCH 350VC, *Creating Digi
 ## Course rules the content must follow
 
 - Projects are front end only. No logins, back ends or databases.
-- Sites deploy to GitHub Pages or Cloudflare Pages.
+- Sites deploy to GitHub Pages or Cloudflare Workers (static assets). Cloudflare Pages is the older Cloudflare option; don't teach it for new sites.
 - Students use the **Claude Desktop app** (the **Code** tab) on a **Claude Pro** plan, which each student buys.
 
 ## Structure

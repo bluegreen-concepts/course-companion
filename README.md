@@ -11,7 +11,7 @@ Help for students in **PSYCH 350VC, Creating Digital Experiences with AI**: setu
 | `src/content/docs/setup/` | Step-by-step setup guides |
 | `src/content/docs/troubleshooting/` | One page per problem, named by what you see |
 | `src/content/docs/guides/` | Short explainers: usage and tokens, costs |
-| `src/content/docs/prompts/` | The course setup prompt and the course instructions file Claude reads |
+| `src/content/docs/prompts/` | Prompts to paste into Claude (setup, fresh start, decide with trade-offs) and the course instructions file Claude reads |
 | `astro.config.mjs` | Website settings: title, sidebar, links |
 | `wrangler.jsonc` | Cloudflare settings for publishing the website |
 | `.github/workflows/` | Automatic checks and publishing (GitHub Actions) |

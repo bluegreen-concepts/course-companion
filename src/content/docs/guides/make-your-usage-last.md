@@ -22,7 +22,13 @@ So the main habit is: **keep conversations short and focused, and start fresh of
 5. **Plan before big changes.** For anything large, switch the permission mode to **Plan** first and ask for an approach. Agree on it, then let Claude build. Fixing a wrong direction is the most expensive thing you can do.
 6. **Stop when it's going in circles.** If two fixes in a row haven't worked, stop. Start a new session, describe the problem fresh in a few sentences, and include the exact error. A fresh start is cheaper and often works better than a tenth attempt.
 7. **Don't paste huge things.** Don't paste whole web pages or long documents into the chat unless you need them. Put content in a file in your folder and point Claude at it.
-8. **Check your usage now and then** at [claude.ai](https://claude.ai), **Settings → Usage**, especially the night before something is due.
+8. **Build once, reuse.** Get one page right, with placeholder text and images, then ask Claude to make the other pages from it. Never ask Claude to "redo the whole site" to fix one thing.
+9. **Keep repeated content in a data file.** In session 5 you'll move lists (like case studies) into a data file. After that, adding one is a line you type yourself, which costs no usage at all.
+10. **Check your usage now and then** at [claude.ai](https://claude.ai), **Settings → Usage**, especially the night before something is due.
+
+## Figma credits
+
+Figma Make credits and Claude's reads of your Figma files have their own limits. See [Connect Figma to Claude](../setup/figma.md#make-your-figma-credits-and-reads-last).
 
 ## If you hit the limit anyway
 

@@ -41,7 +41,7 @@ This is a student project for PSYCH 350VC, *Creating Digital Experiences with AI
 
 - **Front end only:** HTML, CSS and JavaScript files that a browser can open. No back end, server code, database, user logins or accounts. If I ask for one of those, remind me it's out of scope for the course and suggest a front-end alternative (such as mock data in a JSON file).
 - **Keep it simple:** plain HTML, CSS and JavaScript. Don't add frameworks, build tools or package installs (no npm, React, etc.) unless I say the instructors approved it.
-- **Publishing:** the site will be published with GitHub Pages or Cloudflare Pages, so every file must work as a static file.
+- **Publishing:** the site will be published with GitHub Pages or Cloudflare Workers (static assets), so every file must work as a static file.
 - **Git:** when I ask you to save my work, use Git and explain each step (commit, push) in plain words.
 
 ## Resources
