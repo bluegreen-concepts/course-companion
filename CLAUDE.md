@@ -23,7 +23,7 @@ This repository is read by non-technical students in PSYCH 350VC, *Creating Digi
 ## Course rules the content must follow
 
 - Projects are front end only. No logins, back ends or databases.
-- Sites deploy to GitHub Pages or Cloudflare Pages.
+- Sites deploy to GitHub Pages or Cloudflare Workers (static assets). Cloudflare Pages is the older Cloudflare option; don't teach it for new sites.
 - Students use the **Claude Desktop app** (the **Code** tab) on a **Claude Pro** plan, which each student buys.
 
 ## Structure

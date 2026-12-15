@@ -21,6 +21,7 @@ You don't need to know anything about code to use this. Start at the top.
 - [Download and sign in only from official sites](content/guides/download-safely.md): official addresses for every course tool.
 - [Safety warnings before you build](content/guides/safety-warnings.md): read after session 1.
 - [Is my work private?](content/guides/is-my-work-private.md)
+- [Where to host your site](content/guides/where-to-host.md): GitHub Pages, Cloudflare, Vercel and Netlify compared, including using your own domain.
 
 ## Something went wrong
 
