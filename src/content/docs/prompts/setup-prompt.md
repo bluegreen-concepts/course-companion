@@ -48,7 +48,7 @@ This is a student project for PSYCH 350VC, *Creating Digital Experiences with AI
 
 When I ask for learning resources, prefer the course companion's list at <https://github.com/bluegreen-concepts/course-companion> and say when something isn't on it.
 -----
-6. Finish with a short checklist of what you checked, marking each item done or not done, and tell me plainly whether I'm ready to build my first page.
+6. Finish with a short checklist of what you checked, marking each item done or not done, and tell me plainly whether I'm ready to build my website.
 ````
 
 ## What this prompt does

@@ -8,7 +8,7 @@ It takes about 10 minutes.
 
 Before you start, you need:
 
-- Claude set up on your computer (the [Mac](mac.md) or [Windows](windows.md) guide from session 1).
+- Claude set up on your computer (the [Mac](mac.md) or [Windows](windows.md) guide).
 - A Figma account on the **Education plan** (everyone in this course has one).
 
 Open Figma at `https://www.figma.com/` and sign in only there. Claude's Figma sign-in sends you to Figma's own page; check the address bar before typing your password. See [Download and sign in only from official sites](../guides/download-safely.md).
