@@ -39,4 +39,4 @@ Claude loads these automatically when they apply. Other agents: read the file be
 
 - Every page here is read by students. Follow the writing guide in `CLAUDE.md`.
 - Every PR runs a Markdown lint and a link check. Keep both passing.
-- Students paste files from `prompts/` into Claude, sometimes before anything else works. Keep each one self-contained.
+- Students paste pages from `src/content/docs/prompts/` into Claude, sometimes before anything else works. Keep each one self-contained.

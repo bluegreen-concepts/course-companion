@@ -1,7 +1,6 @@
 ---
 paths:
-  - "content/**"
-  - "prompts/**"
+  - "src/content/**"
   - "README.md"
 ---
 

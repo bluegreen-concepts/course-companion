@@ -1,0 +1,11 @@
+// Cloudflare settings for the course companion website.
+// `npm run build` writes the finished website into dist/,
+// and Cloudflare publishes whatever is in that folder.
+{
+  "name": "course-companion",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

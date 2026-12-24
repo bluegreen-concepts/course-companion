@@ -28,7 +28,20 @@ This repository is read by non-technical students in PSYCH 350VC, *Creating Digi
 
 ## Structure
 
-- `content/setup/`: one page per setup path.
-- `content/guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
-- `content/troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `content/troubleshooting/README.md`.
+Every page lives under `src/content/docs/` and becomes a page on the website (built with Astro Starlight; see the README).
+
+- Each page starts with a `title` in its front matter instead of a `#` heading. Starlight shows the title as the page heading.
+- Put each **You're done when** check in a tip box, and use `note` and `caution` boxes for side notes and warnings:
+
+  ```md
+  :::tip[You're done when]{icon="approve-check-circle"}
+  You can see a folder called `my-site` inside Documents.
+  :::
+  ```
+
+- Pages that need Starlight components (tabs, cards, steps) use the `.mdx` extension and import them at the top. Use tabs with `syncKey="os"` for Mac and Windows differences, so the student's choice carries across pages. Keep everything else as plain `.md`.
+- Link between pages with relative links to the `.md` file (`../setup/mac.md`), so the links work both on GitHub and on the website.
+- `setup/`: one page per setup path.
+- `guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
+- `troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `troubleshooting/index.md`.
 - `prompts/`: text students paste into Claude. Keep these self-contained; students may paste them before anything else works.
