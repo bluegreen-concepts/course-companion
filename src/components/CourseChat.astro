@@ -1,0 +1,350 @@
+---
+// The course assistant chat. The service it talks to lives in the chat/ folder.
+// PUBLIC_CHAT_API is that service's address. Without it, the page says the chat isn't open.
+const api = import.meta.env.PUBLIC_CHAT_API;
+---
+
+{
+  api ? (
+    <div class="chat not-content" data-chat data-api={api}>
+      <noscript>
+        <p>The assistant needs JavaScript turned on in your browser. You can still use every other page on this site.</p>
+      </noscript>
+      <div class="chat-log" data-log role="log" aria-label="Conversation" tabindex="0">
+        <p class="chat-empty" data-empty>
+          Try: "I'm on Windows and it says Windows protected your PC. What do I do?"
+        </p>
+      </div>
+      <p class="chat-notice" data-notice role="status" />
+      <form data-form>
+        <label for="chat-input">Your question</label>
+        <textarea id="chat-input" data-input rows="3" maxlength="4000" required />
+        <div class="chat-buttons">
+          <button type="submit" class="chat-button" data-send>
+            Send
+          </button>
+          <button type="button" class="chat-button secondary" data-new>
+            New chat
+          </button>
+          <span class="chat-left" data-left />
+        </div>
+      </form>
+    </div>
+  ) : (
+    <p>
+      <strong>The course assistant isn't open yet.</strong> For now, look up what you see on your screen in{" "}
+      <a href="/troubleshooting/">Troubleshooting</a>.
+    </p>
+  )
+}
+
+<script>
+  import { renderMarkdown } from "../lib/chat-markdown";
+
+  type Message = { role: "user" | "assistant"; content: string };
+
+  const USER_KEY = "course-chat-user";
+  const CHAT_KEY = "course-chat-messages";
+
+  const notices: Record<string, string> = {
+    turn_limit: "This chat has reached its limit. Click New chat to keep going, and start with a short summary of where you are.",
+    user_daily: "You've used all your questions for today. You get more tomorrow. For now, try the Troubleshooting page or ask the TA.",
+    global_daily: "The whole class has used up the assistant for today. It opens again tomorrow. For now, try the Troubleshooting page or ask the TA.",
+    global_weekly: "The whole class has used up the assistant for this week. It opens again on Monday. For now, try the Troubleshooting page or ask the TA.",
+    message_too_long: "That message is too long. Paste only the part with the error, then try again.",
+    unavailable: "The assistant couldn't answer. Your question is still in the box, so you can try again in a minute.",
+  };
+
+  const root = document.querySelector<HTMLElement>("[data-chat]");
+  if (root) start(root);
+
+  function start(root: HTMLElement) {
+    const $ = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const log = $("[data-log]");
+    const empty = $("[data-empty]");
+    const notice = $("[data-notice]");
+    const input = $<HTMLTextAreaElement>("[data-input]");
+    const send = $<HTMLButtonElement>("[data-send]");
+    const fresh = $<HTMLButtonElement>("[data-new]");
+    const left = $("[data-left]");
+    const userId = getUserId();
+
+    // Kept for this browser tab only, so following a link doesn't lose the chat.
+    let messages: Message[] = load();
+    messages.forEach((m) => bubble(m.role, m.content));
+
+    function load(): Message[] {
+      try {
+        return JSON.parse(sessionStorage.getItem(CHAT_KEY) ?? "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function save() {
+      try {
+        sessionStorage.setItem(CHAT_KEY, JSON.stringify(messages));
+      } catch {
+        // Storage is off in this browser. The chat still works until the page closes.
+      }
+    }
+
+    // A random number that counts this browser's questions. It says nothing about who you are.
+    function getUserId() {
+      try {
+        const saved = localStorage.getItem(USER_KEY);
+        if (saved) return saved;
+        const id = crypto.randomUUID();
+        localStorage.setItem(USER_KEY, id);
+        return id;
+      } catch {
+        return crypto.randomUUID();
+      }
+    }
+
+    function bubble(role: Message["role"], content: string) {
+      empty.hidden = true;
+      const el = document.createElement("div");
+      el.className = `chat-message ${role}`;
+      const who = document.createElement("span");
+      who.className = "chat-who";
+      who.textContent = role === "user" ? "You" : "Assistant";
+      const body = document.createElement("div");
+      body.className = "chat-body";
+      el.append(who, body);
+      log.append(el);
+      const show = (text: string) => {
+        if (role === "user") body.textContent = text;
+        else body.replaceChildren(...renderMarkdown(text));
+        log.scrollTop = log.scrollHeight;
+      };
+      show(content);
+      return { el, show };
+    }
+
+    function busy(on: boolean) {
+      send.disabled = on;
+      fresh.disabled = on;
+      log.setAttribute("aria-busy", String(on));
+    }
+
+    async function ask(question: string) {
+      busy(true);
+      notice.textContent = "Thinking…";
+      left.textContent = "";
+      const asked = bubble("user", question);
+      const reply = bubble("assistant", "");
+      let answer = "";
+      let reason = "unavailable";
+      let done: { stop: string; turnsLeft: number; messagesLeft: number } | null = null;
+
+      try {
+        const response = await fetch(root.dataset.api!, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ userId, messages: [...messages, { role: "user", content: question }] }),
+        });
+        if (!response.ok) {
+          reason = (await response.json()).reason;
+        } else {
+          for await (const event of lines(response.body!)) {
+            if (event.type === "text") {
+              answer += event.text;
+              notice.textContent = "";
+              reply.show(answer);
+            } else if (event.type === "done") done = event;
+          }
+        }
+      } catch {
+        // Offline, or the connection dropped. Handled below like any other failure.
+      }
+
+      if (done && answer.trim()) {
+        messages.push({ role: "user", content: question }, { role: "assistant", content: answer.trim() });
+        save();
+        notice.textContent = done.stop === "max_tokens" ? "That answer was cut short. Ask for the rest if you need it." : "";
+        left.textContent = `${count(done.turnsLeft, "question")} left in this chat, ${done.messagesLeft} left today`;
+        if (done.turnsLeft === 0) notice.textContent = notices.turn_limit;
+      } else if (done) {
+        // The model declined without writing anything.
+        undo();
+        notice.textContent = "The assistant can't help with that one. Try asking another way, or ask the TA.";
+      } else {
+        undo();
+        notice.textContent = notices[reason] ?? notices.unavailable;
+      }
+      busy(false);
+      input.focus();
+
+      function undo() {
+        asked.el.remove();
+        reply.el.remove();
+        input.value = question;
+        empty.hidden = messages.length > 0;
+      }
+    }
+
+    function count(n: number, word: string) {
+      return `${n} ${word}${n === 1 ? "" : "s"}`;
+    }
+
+    async function* lines(body: ReadableStream<Uint8Array>) {
+      const reader = body.getReader();
+      const decoder = new TextDecoder();
+      let rest = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) return;
+        rest += decoder.decode(value, { stream: true });
+        const parts = rest.split("\n");
+        rest = parts.pop()!;
+        for (const part of parts) if (part) yield JSON.parse(part);
+      }
+    }
+
+    $("[data-form]").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const question = input.value.trim();
+      if (!question || send.disabled) return;
+      input.value = "";
+      ask(question);
+    });
+
+    // Enter sends, Shift+Enter starts a new line.
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        $<HTMLFormElement>("[data-form]").requestSubmit();
+      }
+    });
+
+    fresh.addEventListener("click", () => {
+      messages = [];
+      save();
+      log.querySelectorAll(".chat-message").forEach((el) => el.remove());
+      empty.hidden = false;
+      notice.textContent = "";
+      left.textContent = "";
+      input.focus();
+    });
+  }
+</script>
+
+<style is:global>
+  .chat {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-block: 1.5rem;
+  }
+  .chat-log {
+    min-height: 8rem;
+    max-height: 60vh;
+    overflow-y: auto;
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+  }
+  .chat-empty,
+  .chat-left {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+  }
+  .chat-message {
+    max-width: 90%;
+    min-width: 0;
+  }
+  .chat-message.user {
+    justify-self: end;
+  }
+  .chat-who {
+    display: block;
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    color: var(--sl-color-gray-3);
+    margin-bottom: 0.25rem;
+  }
+  .chat-body {
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: var(--sl-color-gray-6);
+    overflow-wrap: anywhere;
+  }
+  .chat-body:empty {
+    display: none;
+  }
+  .user .chat-body {
+    background: var(--sl-color-accent-low);
+    color: var(--sl-color-white);
+    white-space: pre-wrap;
+  }
+  .chat-body > * + *,
+  .chat-body li + li,
+  .chat-body li > pre {
+    margin-top: 0.6rem;
+  }
+  .chat-body a {
+    color: var(--sl-color-text-accent);
+  }
+  .chat-body ol,
+  .chat-body ul {
+    padding-inline-start: 1.5rem;
+  }
+  .chat-body pre {
+    padding: 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    white-space: pre-wrap;
+  }
+  .chat-body code {
+    font-family: var(--__sl-font-mono);
+    font-size: var(--sl-text-sm);
+  }
+  .chat-notice {
+    min-height: 1.75em;
+    margin-block: 0.75rem;
+    color: var(--sl-color-white);
+  }
+  .chat label {
+    display: block;
+    font-weight: 600;
+    color: var(--sl-color-white);
+    margin-bottom: 0.35rem;
+  }
+  .chat textarea {
+    width: 100%;
+    font: inherit;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-3);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+    resize: vertical;
+  }
+  .chat-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .chat-button {
+    font: inherit;
+    font-weight: 600;
+    padding: 0.5rem 1.25rem;
+    border-radius: 999rem;
+    border: 1px solid var(--sl-color-accent);
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    cursor: pointer;
+  }
+  .chat-button.secondary {
+    background: transparent;
+    color: var(--sl-color-white);
+    border-color: var(--sl-color-gray-3);
+  }
+  .chat-button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+</style>

@@ -51,6 +51,8 @@ jobs:
       - run: npm run build
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
+          # The chat service's address. Empty means the chat page says it isn't open yet.
+          PUBLIC_CHAT_API: ${{ vars.CHAT_API_URL }}
 
       - name: Save the finished site for publishing
         if: github.event_name != 'pull_request'

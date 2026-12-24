@@ -12,6 +12,7 @@ Help for students in **PSYCH 350VC, Creating Digital Experiences with AI**: setu
 | `src/content/docs/troubleshooting/` | One page per problem, named by what you see |
 | `src/content/docs/guides/` | Short explainers: usage and tokens, costs |
 | `src/content/docs/prompts/` | Prompts to paste into Claude (setup, fresh start, decide with trade-offs) and the course instructions file Claude reads |
+| `chat/` | The course assistant's chat service: limits, instructions and AWS setup ([how it works](chat/README.md)) |
 | `astro.config.mjs` | Website settings: title, sidebar, links |
 | `.github/workflows/` | Automatic checks and publishing (GitHub Actions) |
 

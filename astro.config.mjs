@@ -34,6 +34,8 @@ export default defineConfig({
         baseUrl: "https://github.com/bluegreen-concepts/course-companion/edit/main/",
       },
       sidebar: [
+        // Shows up once the chat service has an address (see chat/README.md).
+        ...(process.env.PUBLIC_CHAT_API ? [{ label: "Ask the course assistant", link: "/ask/" }] : []),
         { label: "Get set up", items: [{ autogenerate: { directory: "setup" } }] },
         { label: "Prompts", items: [{ autogenerate: { directory: "prompts" } }] },
         { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
