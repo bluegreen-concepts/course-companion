@@ -1,0 +1,18 @@
+// Cloudflare settings, used only for pull request previews.
+// The real website is on GitHub Pages (.github/workflows/publish.yml).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "course-companion",
+  "compatibility_date": "2026-12-01",
+  // Cloudflare also builds main. This keeps that copy off the public
+  // course-companion.<account>.workers.dev address, so there's one live site.
+  "workers_dev": false,
+  // Gives each pull request's preview its own workers.dev address.
+  "preview_urls": true,
+  // Needs to be here for previews to run. Empty means no extra settings.
+  "previews": {},
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

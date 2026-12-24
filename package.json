@@ -12,5 +12,8 @@
     "@astrojs/starlight": "0.43.2",
     "astro": "7.4.14",
     "astro-rehype-relative-markdown-links": "0.19.2"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
