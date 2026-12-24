@@ -1,0 +1,31 @@
+# Tests the chat service and checks its AWS setup. Uses no AWS account and costs nothing.
+name: Chat checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: chat
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chat/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
+      - run: sam validate --lint --region us-west-2
+      - run: sam build

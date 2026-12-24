@@ -1,0 +1,65 @@
+# Puts the chat service on AWS when it, or a page it reads, changes on main.
+# Does nothing until chat/infra/bootstrap.sh has been run once.
+name: Deploy chat
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "chat/**"
+      - "src/content/docs/**"
+      - ".github/workflows/deploy-chat.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # signs in to AWS without a stored key
+
+concurrency:
+  group: deploy-chat
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.AWS_REGION != ''
+    runs-on: ubuntu-latest
+    env:
+      STACK: course-companion-chat
+    defaults:
+      run:
+        working-directory: chat
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: chat/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - uses: aws-actions/setup-sam@v3
+        with:
+          use-installer: true
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+          mask-aws-account-id: true # this repository's logs are public
+      - run: sam build
+      - name: Deploy
+        env:
+          ORIGINS: ${{ vars.CHAT_ALLOWED_ORIGINS }}
+          DAILY: ${{ vars.CHAT_DAILY_USD || '2' }}
+          WEEKLY: ${{ vars.CHAT_WEEKLY_USD || '5' }}
+        run: |
+          sam deploy --stack-name "$STACK" --resolve-s3 --no-confirm-changeset --no-fail-on-empty-changeset \
+            --capabilities CAPABILITY_IAM \
+            --parameter-overrides "AllowedOrigins=$ORIGINS" "GlobalDailyUsd=$DAILY" "GlobalWeeklyUsd=$WEEKLY"
+      - name: Ask one real question
+        env:
+          ORIGINS: ${{ vars.CHAT_ALLOWED_ORIGINS }}
+        run: |
+          CHAT_URL=$(aws cloudformation describe-stacks --stack-name "$STACK" \
+            --query "Stacks[0].Outputs[?OutputKey=='ChatUrl'].OutputValue" --output text)
+          echo "Chat address: $CHAT_URL"
+          CHAT_URL="$CHAT_URL" ORIGIN="${ORIGINS%%,*}" node scripts/smoke.mjs

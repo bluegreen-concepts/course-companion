@@ -7,5 +7,5 @@
     "MD036": false,
     "MD060": false
   },
-  "ignores": ["node_modules/**", "dist/**"]
+  "ignores": ["**/node_modules/**", "dist/**", "chat/generated/**", "chat/.aws-sam/**"]
 }

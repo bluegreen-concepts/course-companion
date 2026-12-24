@@ -1,0 +1,85 @@
+# The chat service on AWS: one function with a web address, and one table of counters.
+# Deployed by .github/workflows/deploy-chat.yml. The one-time setup is in infra/.
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: Course companion chat
+
+Parameters:
+  AllowedOrigins:
+    Type: String
+    Description: Web addresses allowed to use the chat, separated by commas, such as https://example.com
+  GlobalDailyUsd:
+    Type: Number
+    Default: 2
+    MinValue: 0
+    Description: Most the whole class can spend on the model in a day. 0 switches the chat off.
+  GlobalWeeklyUsd:
+    Type: Number
+    Default: 5
+    MinValue: 0
+    Description: Most the whole class can spend on the model in a week, starting Monday. 0 switches the chat off.
+  UserDailyMessages:
+    Type: Number
+    Default: 30
+    Description: Questions one browser can ask in a day.
+  TurnsPerChat:
+    Type: Number
+    Default: 10
+    Description: Questions in one conversation.
+
+Resources:
+  UsageTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: !Sub ${AWS::StackName}-usage
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      TimeToLiveSpecification:
+        AttributeName: expires
+        Enabled: true
+
+  ChatLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}
+      RetentionInDays: 30
+
+  ChatFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: ChatLogs
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      # Created once by infra/bootstrap.yaml, so deploys can't change permissions.
+      Role: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/${AWS::StackName}-run
+      CodeUri: .
+      Handler: src/lambda.handler
+      Runtime: nodejs22.x
+      Architectures: [arm64]
+      MemorySize: 512
+      Timeout: 75
+      # The most answers that can be in progress at once. Also limits what a flood of requests can cost.
+      ReservedConcurrentExecutions: 20
+      AutoPublishAlias: live
+      # Publish a new version when only settings (such as the caps) change, too.
+      AutoPublishAliasAllProperties: true
+      FunctionUrlConfig:
+        AuthType: NONE # students have no AWS sign-in; the limits are in the code
+        InvokeMode: RESPONSE_STREAM
+      Environment:
+        Variables:
+          USAGE_TABLE: !Ref UsageTable
+          ALLOWED_ORIGINS: !Ref AllowedOrigins
+          GLOBAL_DAILY_USD: !Ref GlobalDailyUsd
+          GLOBAL_WEEKLY_USD: !Ref GlobalWeeklyUsd
+          USER_DAILY_MESSAGES: !Ref UserDailyMessages
+          TURNS_PER_CHAT: !Ref TurnsPerChat
+
+Outputs:
+  ChatUrl:
+    Description: The chat service's address. Goes in the repository variable CHAT_API_URL.
+    Value: !GetAtt ChatFunctionUrl.FunctionUrl

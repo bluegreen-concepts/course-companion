@@ -1,0 +1,27 @@
+{
+  "name": "course-companion-chat",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "knowledge": "node scripts/build-knowledge.mjs",
+    "dev": "npm run knowledge && node scripts/dev-server.mjs",
+    "test": "npm run knowledge && node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/bedrock-sdk": "^1.4.2",
+    "@aws-sdk/client-dynamodb": "^3.1197.0",
+    "@aws-sdk/lib-dynamodb": "^3.1197.0"
+  },
+  "devDependencies": {
+    "dynalite": "^4.0.0"
+  },
+  "version": "1.0.0",
+  "files": [
+    "src",
+    "generated",
+    "instructions.md"
+  ]
+}
