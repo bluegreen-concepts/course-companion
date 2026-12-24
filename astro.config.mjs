@@ -17,6 +17,9 @@ function homeLinks() {
 }
 
 export default defineConfig({
+  // The website's own address. The publish workflow fills this in from the
+  // GitHub Pages settings; it's empty when you build on your own computer.
+  site: process.env.SITE_URL || undefined,
   // Pages link to each other as Markdown files (like `../setup/mac.md`) so the
   // links also work when reading on GitHub. This plugin turns them into website links.
   markdown: {
@@ -31,6 +34,8 @@ export default defineConfig({
         baseUrl: "https://github.com/bluegreen-concepts/course-companion/edit/main/",
       },
       sidebar: [
+        // Shows up once the chat service has an address (see chat/README.md).
+        ...(process.env.PUBLIC_CHAT_API ? [{ label: "Ask the course assistant", link: "/ask/" }] : []),
         { label: "Get set up", items: [{ autogenerate: { directory: "setup" } }] },
         { label: "Prompts", items: [{ autogenerate: { directory: "prompts" } }] },
         { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },

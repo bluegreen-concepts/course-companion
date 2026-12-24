@@ -5,16 +5,15 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro build && wrangler dev",
-    "deploy": "astro build && wrangler deploy"
-  },
-  "devDependencies": {
-    "wrangler": "4.172.1"
+    "preview": "astro build && astro preview"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "7.3.10",
     "@astrojs/starlight": "0.43.2",
     "astro": "7.4.14",
     "astro-rehype-relative-markdown-links": "0.19.2"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
   }
 }
