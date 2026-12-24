@@ -4,6 +4,17 @@
 import { randomUUID } from "node:crypto";
 
 const { CHAT_URL, ORIGIN } = process.env;
+
+// Browsers ask permission before the page may send a question. Without the right reply they block the chat.
+const preflight = await fetch(CHAT_URL, {
+  method: "OPTIONS",
+  headers: { origin: ORIGIN, "access-control-request-method": "POST", "access-control-request-headers": "content-type" },
+});
+const allowed = preflight.headers.get("access-control-allow-origin");
+if (preflight.status !== 204 || allowed !== ORIGIN) {
+  throw new Error(`Browsers would be blocked: HTTP ${preflight.status}, allowed origin ${allowed}`);
+}
+
 const response = await fetch(CHAT_URL, {
   method: "POST",
   headers: { origin: ORIGIN, "content-type": "application/json" },

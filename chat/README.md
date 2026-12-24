@@ -39,7 +39,7 @@ The service doesn't store or log what anyone writes. The database holds only cou
 
 ## Put it online
 
-*Not yet confirmed in a dry run.*
+*First done December 24, 2026.*
 
 1. In the [Bedrock console](https://console.aws.amazon.com/bedrock/home), open **Claude Haiku 5.5** in the playground and send it one message. The first use of a Claude model signs the account up for it, and AWS may ask for a short form.
 2. Once this is on `main`, run `SITE=https://<the website's address> chat/infra/bootstrap.sh`, signed in to AWS as an admin and to GitHub with `gh`. It makes two narrow roles, saves the settings, and starts the **Deploy chat** workflow. The workflow finishes by asking the chat a real question.
