@@ -17,6 +17,9 @@ function homeLinks() {
 }
 
 export default defineConfig({
+  // The website's own address. The publish workflow fills this in from the
+  // GitHub Pages settings; it's empty when you build on your own computer.
+  site: process.env.SITE_URL || undefined,
   // Pages link to each other as Markdown files (like `../setup/mac.md`) so the
   // links also work when reading on GitHub. This plugin turns them into website links.
   markdown: {

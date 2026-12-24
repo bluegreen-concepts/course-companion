@@ -13,7 +13,6 @@ Help for students in **PSYCH 350VC, Creating Digital Experiences with AI**: setu
 | `src/content/docs/guides/` | Short explainers: usage and tokens, costs |
 | `src/content/docs/prompts/` | Prompts to paste into Claude (setup, fresh start, decide with trade-offs) and the course instructions file Claude reads |
 | `astro.config.mjs` | Website settings: title, sidebar, links |
-| `wrangler.jsonc` | Cloudflare settings for publishing the website |
 | `.github/workflows/` | Automatic checks and publishing (GitHub Actions) |
 
 This repository is also an example of a real project. In session 2 you'll learn what a repository, a commit and a pull request are; you can come back here and see them in action.
@@ -30,7 +29,7 @@ To work on it on your own computer (needs [Node.js](https://nodejs.org)):
 
 To add a page, add a Markdown file under `src/content/docs/` with a `title` at the top, like the existing pages. The sidebar picks it up automatically.
 
-Publishing: `.github/workflows/deploy.yml` builds the site on every pull request and publishes it to Cloudflare when changes land on `main`. For your own site you can skip the workflow: connect your GitHub repo in the Cloudflare dashboard and it publishes every time you push.
+Publishing: `.github/workflows/publish.yml` builds the site on every pull request, and publishes it to GitHub Pages when changes land on `main`. The website's address is set in the repository's **Settings**, under **Pages**.
 
 ## For instructors and contributors
 
