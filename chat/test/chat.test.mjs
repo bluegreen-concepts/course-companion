@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
+import { PassThrough } from "node:stream";
 import { after, beforeEach, test } from "node:test";
 import { loadConfig } from "../src/config.mjs";
 import { actualMicros, worstCaseMicros } from "../src/cost.mjs";
 import { createHandler } from "../src/handler.mjs";
 import { periods } from "../src/periods.mjs";
 import { loadSystemPrompt } from "../src/prompt.mjs";
+import { respond } from "../src/respond.mjs";
 import { fakeModel, localStore } from "./helpers.mjs";
 
 const ORIGIN = "https://course.example";
@@ -186,4 +188,24 @@ test("the assistant reads every page, with links it can pass on", () => {
   assert.match(systemPrompt, /<page address="\/setup\/windows\/"/);
   assert.doesNotMatch(systemPrompt, /\]\(\.\.?\//); // no leftover ../page.md links
   assert.doesNotMatch(systemPrompt, /^import /m);
+});
+
+test("Lambda sends the status and headers even when a reply is empty, as browsers' permission checks are", async () => {
+  // Like the real runtime, this only sends them just before the first write.
+  const sent = [];
+  const HttpResponseStream = {
+    from(stream, prelude) {
+      const write = stream.write.bind(stream);
+      stream.write = (...args) => {
+        if (sent.length === 0) sent.push(prelude);
+        return write(...args);
+      };
+      return stream;
+    },
+  };
+  const { handle } = setup();
+  const preflight = await handle(new Request("https://chat.example/", { method: "OPTIONS", headers: { origin: ORIGIN } }));
+  await respond(preflight, new PassThrough(), HttpResponseStream);
+  assert.equal(sent[0]?.statusCode, 204);
+  assert.equal(sent[0].headers["access-control-allow-origin"], ORIGIN);
 });
