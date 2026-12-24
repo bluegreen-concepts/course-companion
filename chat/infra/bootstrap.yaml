@@ -98,6 +98,8 @@ Resources:
                   - cloudformation:DeleteChangeSet
                   - cloudformation:DescribeChangeSet
                   - cloudformation:DescribeStackEvents
+                  - cloudformation:DescribeStackResource
+                  - cloudformation:DescribeStackResources
                   - cloudformation:DescribeStacks
                   - cloudformation:ExecuteChangeSet
                   - cloudformation:GetTemplate
@@ -122,6 +124,7 @@ Resources:
                   - s3:GetBucketLocation
                   - s3:GetBucketPolicy
                   - s3:GetObject
+                  - s3:GetObjectVersion
                   - s3:ListBucket
                   - s3:PutBucketPolicy
                   - s3:PutBucketPublicAccessBlock
@@ -144,8 +147,11 @@ Resources:
                   - dynamodb:CreateTable
                   - dynamodb:DeleteTable
                   - dynamodb:DescribeContinuousBackups
+                  - dynamodb:DescribeContributorInsights
+                  - dynamodb:DescribeKinesisStreamingDestination
                   - dynamodb:DescribeTable
                   - dynamodb:DescribeTimeToLive
+                  - dynamodb:GetResourcePolicy
                   - dynamodb:ListTagsOfResource
                   - dynamodb:TagResource
                   - dynamodb:UntagResource
@@ -157,14 +163,18 @@ Resources:
                 Action:
                   - logs:CreateLogGroup
                   - logs:DeleteLogGroup
+                  - logs:DescribeIndexPolicies
+                  - logs:GetDataProtectionPolicy
                   - logs:ListTagsForResource
                   - logs:PutRetentionPolicy
                   - logs:TagResource
                   - logs:UntagResource
                 Resource: !Sub arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${ChatStack}*
-              - Sid: FindLogGroup
+              - Sid: FindLogSettings
                 Effect: Allow
-                Action: logs:DescribeLogGroups
+                Action:
+                  - logs:DescribeLogGroups
+                  - logs:DescribeResourcePolicies
                 Resource: "*"
               - Sid: HandOverRunRole
                 Effect: Allow
