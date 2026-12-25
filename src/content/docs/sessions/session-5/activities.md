@@ -4,9 +4,9 @@ title: "Activities for session 5"
 
 Part of [Session 5: Content, data, and what a front end can't do](index.mdx).
 
-## Skeleton showcase
+## MVP showcase
 
-In groups of three or four, share your live address, click through every page, and show your interaction. Everyone else: note one thing that confused you as a visitor.
+In groups of three or four, share your live address and your goal in one sentence. Click through your MVP, show your interaction, and name one thing on your **not now** list. Everyone else: note one thing that confused you as a visitor.
 
 ## Add your real content
 

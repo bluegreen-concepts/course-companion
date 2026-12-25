@@ -2,7 +2,7 @@
 title: "Connect Figma to Claude"
 ---
 
-You already design in Figma. This guide connects Figma to Claude, so Claude can read a frame you've designed and build it as a web page. Do it on your own any time after session 1. You'll need it by **session 4**, when you build your capstone pages from your Figma frames.
+You already design in Figma. This guide connects Figma to Claude, so Claude can read a frame you've designed and build it as a web page. Do it on your own any time after session 1. You'll need it by **session 4**, when you start building your capstone and can point Claude at a Figma frame.
 
 It takes about 10 minutes.
 

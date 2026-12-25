@@ -175,7 +175,7 @@ A website made of ready-made files, where every visitor is sent the same ones.
 
 A full web address, like `https://yourname.github.io/my-site/`.
 
-## Session 4: What a page is made of
+## Session 4: From idea to MVP
 
 ### CLAUDE.md
 
@@ -211,13 +211,33 @@ The language that gives a web page its structure and content: headings, paragrap
 
 The language that makes a web page do things, like opening a menu or keeping score in a game.
 
+### MVP
+
+The smallest version of something that's still useful to a real person. It's short for minimum viable product.
+
 ### Placeholder
 
 Stand-in text or a stand-in picture that holds a spot until the real one is ready.
 
+### Progressive disclosure
+
+Showing a little first, and the detail only when it's needed.
+
 ### Responsive
 
 Adapts to fit different screen sizes, from a phone to a large monitor.
+
+### Scope
+
+What you've agreed to build, and what you've agreed to leave out.
+
+### Scope creep
+
+When a project quietly grows past what was agreed, one small extra at a time.
+
+### Spec
+
+A written description of what to build and how you'll know it's done. It's short for specification.
 
 ### Template
 

@@ -38,6 +38,6 @@ About 15 minutes, on your own capstone. Practise the way out before you need it.
    ```
 
 3. **Start a fresh conversation** with the [fresh start prompt](../../prompts/fresh-start.md).
-4. For any change that touches more than one page, **ask for a plan before code**.
+4. **Compare the site with PLAN.md**, and use **Plan** mode for any change that touches more than one page.
 
 If you've run out of usage, pair up for this, and try it on your own site later.
