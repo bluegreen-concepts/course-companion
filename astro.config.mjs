@@ -30,6 +30,8 @@ export default defineConfig({
       title: "Course companion",
       description: "Setup, troubleshooting and help for PSYCH 350VC, Creating Digital Experiences with AI.",
       customCss: ["./src/styles/custom.css"],
+      // Adds the help button (search, then ask the assistant) to every page.
+      components: { PageFrame: "./src/components/PageFrame.astro" },
       editLink: {
         baseUrl: "https://github.com/bluegreen-concepts/course-companion/edit/main/",
       },

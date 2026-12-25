@@ -210,6 +210,13 @@ const api = import.meta.env.PUBLIC_CHAT_API;
       ask(question);
     });
 
+    // The help panel in the corner passes a question on with this event.
+    root.addEventListener("chat:ask", (event) => {
+      const question = (event as CustomEvent<string>).detail;
+      if (send.disabled) input.value = question;
+      else ask(question);
+    });
+
     // Enter sends, Shift+Enter starts a new line.
     input.addEventListener("keydown", (event) => {
       if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {

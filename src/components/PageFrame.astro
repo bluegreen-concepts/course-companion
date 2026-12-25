@@ -1,0 +1,15 @@
+---
+// Starlight's page layout, plus the help button in the corner of every page.
+// The Ask page is the full-size chat already, so it doesn't get a second one.
+import Default from "@astrojs/starlight/components/PageFrame.astro";
+import HelpPanel from "./HelpPanel.astro";
+
+const showHelp = Astro.locals.starlightRoute.id !== "ask";
+---
+
+<Default>
+  <slot name="header" slot="header" />
+  <slot name="sidebar" slot="sidebar" />
+  <slot />
+  {showHelp && <HelpPanel />}
+</Default>
