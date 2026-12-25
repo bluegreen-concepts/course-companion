@@ -1,12 +1,14 @@
 ---
-title: "Mac setup (session 1)"
+title: "Mac setup"
 sidebar:
   order: 2
 ---
 
-We'll do this together in class. Go one step at a time and check the **You're done when** box before moving on. If a step doesn't match what you see, look in [Troubleshooting](../troubleshooting/index.md) or ask.
+**Do step 1 before session 1, and the rest as homework after it.** If an install doesn't work, bring it to session 1 and we'll help you at the end of class.
 
-Before you start: you've done [Get ready for session 1](before-session-1.mdx), so you have a GitHub account and Claude Pro.
+Go one step at a time and check the **You're done when** box before moving on. If a step doesn't match what you see, look in [Troubleshooting](../troubleshooting/index.md) or ask.
+
+Before you start: you have a GitHub account and Claude Pro, from [Get ready for session 1](before-session-1.mdx).
 
 ## 1. Install the Claude Desktop app
 
@@ -17,6 +19,10 @@ Before you start: you've done [Get ready for session 1](before-session-1.mdx), s
 
 :::tip[You're done when]{icon="approve-check-circle"}
 The Claude app is open and signed in.
+:::
+
+:::note[Stop here until after session 1]
+The next steps let Claude work on your files. In session 1 we cover how to do that safely. Then read [Safety warnings before you build](../guides/safety-warnings.md) and carry on.
 :::
 
 ## 2. Open the Code tab
@@ -65,14 +71,17 @@ On a Mac, the first time Claude uses Git you may see a pop-up asking to install 
 Claude says the setup check is complete and lists what it checked.
 :::
 
-## 6. Build your first page
+## 6. Build your portfolio
 
-Ask Claude, in your own words, something like:
+This is the session 1 homework.
 
-> Make a one-page Hello World website in this folder, with my name as the heading. Then open it in my browser.
+1. Choose whether your chats can be used to train AI models: see [Is my work private?](../guides/is-my-work-private.md)
+2. Open the [portfolio prompts](../prompts/portfolio-prompt.md) and copy the **homework** prompt.
+3. Paste it into Claude's prompt box and press **Enter**. Read each thing Claude asks to do before you approve it.
+4. Then make the two changes listed on that page, one prompt each.
 
 :::tip[You're done when]{icon="approve-check-circle"}
-You can see **your page, in your browser, from your own computer**. That's the session 1 build.
+You can see **your portfolio, in your browser, from your own computer**, with at least two case studies.
 :::
 
 ---
