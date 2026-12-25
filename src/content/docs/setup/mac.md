@@ -8,7 +8,7 @@ sidebar:
 
 Go one step at a time and check the **You're done when** box before moving on. If a step doesn't match what you see, look in [Troubleshooting](../troubleshooting/index.md) or ask.
 
-Before you start: you have a GitHub account and Claude Pro, from [Get ready for session 1](before-session-1.mdx).
+Before you start: you have a [GitHub](../glossary.md#github) account and Claude Pro, from [Get ready for session 1](before-session-1.mdx).
 
 ## 1. Install the Claude Desktop app
 
@@ -51,7 +51,7 @@ Avoid putting it in iCloud Drive's "Desktop & Documents" sync if you can choose;
 
 ## 4. Point Claude at your folder
 
-1. In the row under the prompt box, click the first control (the environment) and choose the top entry under **Local**. "Local" means "on this computer".
+1. In the row under the prompt box, click the first control (the environment) and choose the top entry under **Local**. "[Local](../glossary.md#local)" means "on this computer".
 2. Click the folder control next to it, choose **Open folder…**, and pick `Documents/my-site`.
 3. Find the **permission mode** in the same row and set it to **Manual** for now. Claude will then ask before it changes a file or runs a command, and you approve each step. That's how you'll learn what it's doing.
 
@@ -61,11 +61,11 @@ The folder control shows `my-site`.
 
 ## 5. Paste the course setup prompt
 
-1. Open the [course setup prompt](../prompts/setup-prompt.md), and copy the whole prompt block.
+1. Open the [course setup prompt](../prompts/setup-prompt.md), and copy the whole [prompt](../glossary.md#prompt) block.
 2. Paste it into Claude's prompt box and press **Enter**.
 3. Follow along. Claude will check your computer, explain each thing it does, and ask before running anything. Approve the steps it asks about.
 
-On a Mac, the first time Claude uses Git you may see a pop-up asking to install **command line developer tools**. Click **Install** and wait; it can take several minutes. See [Mac asks to install developer tools](../troubleshooting/mac-developer-tools-popup.md).
+On a Mac, the first time Claude uses [Git](../glossary.md#git) you may see a pop-up asking to install **command line developer tools**. Click **Install** and wait; it can take several minutes. See [Mac asks to install developer tools](../troubleshooting/mac-developer-tools-popup.md).
 
 :::tip[You're done when]{icon="approve-check-circle"}
 Claude says the setup check is complete and lists what it checked.
