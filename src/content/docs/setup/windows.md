@@ -8,11 +8,11 @@ sidebar:
 
 Go one step at a time and check the **You're done when** box before moving on. If a step doesn't match what you see, look in [Troubleshooting](../troubleshooting/index.md) or ask.
 
-Before you start: you have a GitHub account and Claude Pro, from [Get ready for session 1](before-session-1.mdx).
+Before you start: you have a [GitHub](../glossary.md#github) account and Claude Pro, from [Get ready for session 1](before-session-1.mdx).
 
 ## 1. Install Git for Windows
 
-Git is the tool that saves versions of your work (session 2 is all about it). Claude also uses it on Windows to run commands. Installing it first avoids problems later.
+[Git](../glossary.md#git) is the tool that saves versions of your work (session 2 is all about it). Claude also uses it on Windows to run commands. Installing it first avoids problems later.
 
 1. Go to [git-scm.com/downloads/win](https://git-scm.com/downloads/win) (check that the address bar starts with `https://git-scm.com/`, and see [Download and sign in only from official sites](../guides/download-safely.md)) and download the installer for your computer (most people want the **64-bit** "x64" version).
 2. Run it. The installer asks a lot of questions; **the default answers are fine**. Keep clicking **Next**, then **Install**.
@@ -77,7 +77,7 @@ You can see a folder called `my-site` in your user folder (for example `C:\Users
 
 ## 5. Point Claude at your folder
 
-1. In the row under the prompt box, click the first control (the environment) and choose the top entry under **Local**. "Local" means "on this computer". (Ignore **WSL** if you see it; we don't use it in this course.)
+1. In the row under the prompt box, click the first control (the environment) and choose the top entry under **Local**. "[Local](../glossary.md#local)" means "on this computer". (Ignore **WSL** if you see it; we don't use it in this course.)
 2. Click the folder control next to it, choose **Open folder…**, and pick your `my-site` folder.
 3. Find the **permission mode** in the same row and set it to **Manual** for now. Claude will then ask before it changes a file or runs a command, and you approve each step.
 
@@ -87,7 +87,7 @@ The folder control shows `my-site`.
 
 ## 6. Paste the course setup prompt
 
-1. Open the [course setup prompt](../prompts/setup-prompt.md), and copy the whole prompt block.
+1. Open the [course setup prompt](../prompts/setup-prompt.md), and copy the whole [prompt](../glossary.md#prompt) block.
 2. Paste it into Claude's prompt box and press **Enter**.
 3. Follow along. Claude will check your computer, explain each thing it does, and ask before running anything. Approve the steps it asks about.
 
