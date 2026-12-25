@@ -1,6 +1,6 @@
 # The course assistant chat
 
-The service behind the **Ask the course assistant** page. It's kept apart from the website because the website is only files, and the chat needs somewhere to run and to count what it spends.
+The service behind the **Ask the course assistant** page and the help button in the corner of every other page. It's kept apart from the website because the website is only files, and the chat needs somewhere to run and to count what it spends.
 
 A question goes from the page to one AWS Lambda function, which checks the limits, asks Claude on Amazon Bedrock, and streams the answer back. The assistant reads this repository's own pages (collected by `scripts/build-knowledge.mjs`) and follows [instructions.md](instructions.md).
 
@@ -43,6 +43,6 @@ The service doesn't store or log what anyone writes. The database holds only cou
 
 1. In the [Bedrock console](https://console.aws.amazon.com/bedrock/home), open **Claude Haiku 5.5** in the playground and send it one message. The first use of a Claude model signs the account up for it, and AWS may ask for a short form.
 2. Once this is on `main`, run `SITE=https://<the website's address> chat/infra/bootstrap.sh`, signed in to AWS as an admin and to GitHub with `gh`. It makes two narrow roles, saves the settings, and starts the **Deploy chat** workflow. The workflow finishes by asking the chat a real question.
-3. To open it to students, copy the chat address from the end of that workflow's log into the repository variable `CHAT_API_URL`, then run the **Publish site** workflow. Until then the page says the assistant isn't open yet, and the sidebar doesn't list it.
+3. To open it to students, copy the chat address from the end of that workflow's log into the repository variable `CHAT_API_URL`, then run the **Publish site** workflow. Until then the page says the assistant isn't open yet, the sidebar doesn't list it, and the help button in the corner of each page only searches.
 
 To take it away again, delete `CHAT_API_URL` and run **Publish site**.

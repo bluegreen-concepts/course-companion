@@ -1,0 +1,456 @@
+---
+// The help button in the lower right corner. It searches the site first, which is free.
+// If that doesn't help, the same question can go to the course assistant.
+// Without PUBLIC_CHAT_API it's a search panel only.
+// On the setup pages, a big enough screen gets a side drawer that stays open beside the steps.
+import { Icon } from "@astrojs/starlight/components";
+import CourseChat from "./CourseChat.astro";
+
+const hasChat = Boolean(import.meta.env.PUBLIC_CHAT_API);
+const drawer = Astro.locals.starlightRoute.id.startsWith("setup/");
+const label = hasChat ? "Help: search or ask the assistant" : "Help: search this site";
+---
+
+<div class="help not-content print:hidden" data-help data-drawer={drawer || undefined} hidden>
+  <button type="button" class="help-open" data-help-open aria-label={label} title={label} aria-expanded="false" aria-controls="help-panel">
+    <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 7V3.5M2.5 13v3M21.5 13v3M9.5 16.5h5" />
+      <rect x="5" y="7" width="14" height="13" rx="3.5" />
+      <circle cx="12" cy="3" r="1" fill="currentColor" />
+      <circle cx="9.25" cy="12.25" r="1" fill="currentColor" />
+      <circle cx="14.75" cy="12.25" r="1" fill="currentColor" />
+    </svg>
+  </button>
+
+  <dialog id="help-panel" class="help-panel" data-help-panel aria-labelledby="help-title">
+    <div class="help-top">
+      <button type="button" class="help-icon" data-help-back aria-label="Back to search" title="Back to search" hidden>
+        <Icon name="left-arrow" size="1.25rem" />
+      </button>
+      <h2 id="help-title" data-help-title>Find help</h2>
+      <button type="button" class="help-icon" data-help-close aria-label="Close help" title="Close">
+        <Icon name="close" size="1.25rem" />
+      </button>
+    </div>
+
+    <div class="help-view" data-help-search>
+      <form data-help-form role="search">
+        <label for="help-query">What do you need help with?</label>
+        <input id="help-query" data-help-query type="search" maxlength="4000" autocomplete="off" enterkeyhint="search" />
+      </form>
+      <p class="help-status" data-help-status role="status"></p>
+      <ul class="help-results" data-help-results></ul>
+      {
+        hasChat ? (
+          <>
+            <div class="help-ask" data-help-ask hidden>
+              <p>Don't see what you need?</p>
+              <button type="button" class="chat-button" data-help-ask-button>
+                Ask the assistant
+              </button>
+              <p class="help-small">
+                It's an AI, so it can be wrong. Don't share passwords or private details. <a href="/ask/">How it works</a>
+              </p>
+            </div>
+            <button type="button" class="chat-button secondary" data-help-resume hidden>
+              Back to your chat
+            </button>
+          </>
+        ) : (
+          <p class="help-ask" data-help-ask hidden>
+            Don't see what you need? Look through <a href="/troubleshooting/">Troubleshooting</a>, or ask the TA.
+          </p>
+        )
+      }
+    </div>
+
+    {
+      hasChat && (
+        <div class="help-view help-chat" data-help-chat hidden>
+          <CourseChat />
+        </div>
+      )
+    }
+  </dialog>
+</div>
+
+<script>
+  import { searchSite, type Result } from "../lib/site-search";
+
+  const help = document.querySelector<HTMLElement>("[data-help]");
+  if (help) start(help);
+
+  function start(help: HTMLElement) {
+    const find = <T extends HTMLElement>(name: string) => help.querySelector<T>(`[data-help-${name}]`);
+    const openButton = find<HTMLButtonElement>("open")!;
+    const panel = find<HTMLDialogElement>("panel")!;
+    const back = find("back")!;
+    const title = find("title")!;
+    const searchView = find("search")!;
+    const query = find<HTMLInputElement>("query")!;
+    const status = find("status")!;
+    const list = find("results")!;
+    const ask = find("ask")!;
+    const resume = find("resume");
+    const chatView = find("chat");
+    const chat = chatView?.querySelector<HTMLElement>("[data-chat]");
+    const wide = matchMedia("(min-width: 50em)");
+    const roomy = matchMedia("(min-width: 72em)"); // keep in step with the drawer styles below
+    const isDrawer = () => help.dataset.drawer !== undefined && roomy.matches;
+
+    // Remembers an open drawer in this browser tab, so it's still there on the next setup page.
+    const OPEN_KEY = "course-help-open";
+    function remember(view: "search" | "chat" | null) {
+      if (help.dataset.drawer === undefined) return;
+      try {
+        if (view) sessionStorage.setItem(OPEN_KEY, view);
+        else sessionStorage.removeItem(OPEN_KEY);
+      } catch {
+        // Storage is off in this browser. The drawer just starts closed on each page.
+      }
+    }
+    function remembered() {
+      try {
+        return sessionStorage.getItem(OPEN_KEY);
+      } catch {
+        return null;
+      }
+    }
+
+    // Hidden until now, because it does nothing without JavaScript.
+    help.hidden = false;
+
+    function open() {
+      // On a big screen the page stays usable beside the panel, so students can follow steps while it's open.
+      if (wide.matches) panel.show();
+      else panel.showModal();
+      openButton.setAttribute("aria-expanded", "true");
+      if (!chatView || chatView.hidden) showSearch();
+      else showChat();
+    }
+
+    function showSearch() {
+      searchView.hidden = false;
+      if (chatView) chatView.hidden = true;
+      back.hidden = true;
+      title.textContent = "Find help";
+      if (resume) resume.hidden = !chat?.querySelector(".chat-message");
+      remember("search");
+      query.focus();
+    }
+
+    function showChat(question?: string) {
+      if (!chatView || !chat) return;
+      searchView.hidden = true;
+      chatView.hidden = false;
+      back.hidden = false;
+      title.textContent = "Course assistant";
+      const log = chat.querySelector("[data-log]")!;
+      log.scrollTop = log.scrollHeight;
+      remember("chat");
+      chat.querySelector<HTMLElement>("[data-input]")!.focus();
+      if (question) chat.dispatchEvent(new CustomEvent("chat:ask", { detail: question }));
+    }
+
+    openButton.addEventListener("click", () => (panel.open ? panel.close() : open()));
+    find("close")!.addEventListener("click", () => panel.close());
+    back.addEventListener("click", showSearch);
+    resume?.addEventListener("click", () => showChat());
+    find("ask-button")?.addEventListener("click", () => showChat(query.value.trim()));
+    panel.addEventListener("close", () => {
+      openButton.setAttribute("aria-expanded", "false");
+      remember(null);
+      openButton.focus();
+    });
+    panel.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      panel.close();
+    });
+    panel.addEventListener("click", (event) => {
+      const target = event.target as Element;
+      // A tap outside the panel on a phone, or a link to another part of this same page.
+      const link = target.closest("a");
+      if (isDrawer()) return;
+      if (target === panel || (link && !link.target && link.pathname === location.pathname)) panel.close();
+    });
+
+    const view = remembered();
+    if (view && isDrawer()) {
+      if (view === "chat" && chatView) {
+        searchView.hidden = true;
+        chatView.hidden = false;
+      }
+      open();
+      // They were reading, not typing, so don't start inside the drawer.
+      (document.activeElement as HTMLElement | null)?.blur();
+    }
+
+    let timer: ReturnType<typeof setTimeout>;
+    let latest = 0;
+
+    async function search() {
+      clearTimeout(timer);
+      const mine = ++latest;
+      const question = query.value.trim();
+      if (question.length < 2) {
+        show([], "");
+        ask.hidden = true;
+        return;
+      }
+      let results: Result[] = [];
+      let message = "";
+      try {
+        results = await searchSite(question);
+        message = results.length
+          ? `${results.length} ${results.length === 1 ? "page" : "pages"} that might help`
+          : "No pages match that.";
+      } catch {
+        message = "Search isn't working right now.";
+      }
+      if (mine !== latest) return; // they kept typing
+      show(results, message);
+      ask.hidden = false;
+    }
+
+    function show(results: Result[], message: string) {
+      status.textContent = message;
+      list.replaceChildren(
+        ...results.map((result) => {
+          const item = document.createElement("li");
+          const link = document.createElement("a");
+          link.href = result.url;
+          link.textContent = result.title;
+          const text = document.createElement("p");
+          text.textContent = result.excerpt;
+          item.append(link, text);
+          return item;
+        }),
+      );
+    }
+
+    query.addEventListener("input", () => {
+      clearTimeout(timer);
+      timer = setTimeout(search, 200);
+    });
+    find("form")!.addEventListener("submit", (event) => {
+      event.preventDefault();
+      search();
+    });
+  }
+</script>
+
+<style is:global>
+  /* Room to scroll the end of a page clear of the button. */
+  .main-frame:has([data-help]) {
+    padding-bottom: 5rem;
+  }
+  .help-open {
+    position: fixed;
+    z-index: 3;
+    inset-block-end: 1rem;
+    inset-inline-end: 1rem;
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sl-color-accent);
+    color: var(--sl-color-black);
+    box-shadow: var(--sl-shadow-md);
+    cursor: pointer;
+  }
+  .help-open:hover {
+    background: var(--sl-color-text-accent);
+  }
+  .help-panel {
+    position: fixed;
+    z-index: 3;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem 0.75rem 0 0;
+    background: var(--sl-color-bg-nav);
+    color: var(--sl-color-gray-2);
+    box-shadow: var(--sl-shadow-lg);
+  }
+  .help-panel[open] {
+    display: flex;
+    flex-direction: column;
+  }
+  .help-panel::backdrop {
+    background: var(--sl-color-backdrop-overlay);
+  }
+  @media (min-width: 50rem) {
+    .help-panel {
+      inset: auto 1rem 5.25rem auto;
+      width: 25rem;
+      max-height: calc(100dvh - var(--sl-nav-height) - 6.25rem);
+      border-radius: 0.75rem;
+    }
+  }
+  /* The side drawer on setup pages. The page makes room, so it never covers the steps. */
+  @media (min-width: 72rem) {
+    .help[data-drawer] .help-panel {
+      inset: var(--sl-nav-height) 0 0 auto;
+      width: 26rem;
+      max-height: none;
+      height: auto;
+      border-width: 0 0 0 1px;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .main-frame:has(.help[data-drawer] .help-panel[open]) {
+      padding-inline-end: 26rem;
+    }
+    .main-frame:has(.help[data-drawer] .help-panel[open]) .right-sidebar-container,
+    .help[data-drawer]:has(.help-panel[open]) .help-open {
+      display: none;
+    }
+    .main-frame:has(.help[data-drawer] .help-panel[open]) .main-pane {
+      width: 100%;
+    }
+    .help[data-drawer] .help-chat {
+      flex: 1;
+    }
+  }
+  .help [hidden] {
+    display: none;
+  }
+  .help-top {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 0.75rem 0.75rem 1rem;
+    border-bottom: 1px solid var(--sl-color-gray-5);
+  }
+  .help-top h2 {
+    flex: 1;
+    font-size: var(--sl-text-lg);
+    color: var(--sl-color-white);
+  }
+  .help-icon {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  .help-icon:hover {
+    background: var(--sl-color-gray-5);
+  }
+  .help-view {
+    padding: 1rem;
+    overflow-y: auto;
+    min-height: 0;
+  }
+  .help label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-weight: 600;
+    color: var(--sl-color-white);
+  }
+  .help-view input {
+    width: 100%;
+    /* 16px or more, or iPhones zoom in when you tap the box. */
+    font: inherit;
+    font-size: 1rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-3);
+    border-radius: 0.25rem;
+    background: var(--sl-color-black);
+    color: var(--sl-color-white);
+  }
+  .help-status {
+    font-size: var(--sl-text-sm);
+    color: var(--sl-color-gray-3);
+  }
+  .help-status:not(:empty) {
+    margin-top: 0.75rem;
+  }
+  .help-results {
+    list-style: none;
+    padding: 0;
+  }
+  .help-results li {
+    position: relative;
+    margin-top: 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    background: var(--sl-color-black);
+  }
+  .help-results li:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+  .help-results a {
+    font-weight: 600;
+    color: var(--sl-color-white);
+    text-decoration: none;
+  }
+  /* Makes the whole result clickable. */
+  .help-results a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  .help-results p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--sl-text-sm);
+  }
+  /* Stays in view under a long list of results. */
+  .help-ask {
+    position: sticky;
+    inset-block-end: -1rem;
+    margin: 1rem -1rem -1rem;
+    padding: 0.75rem 1rem 1rem;
+    border-top: 1px solid var(--sl-color-gray-5);
+    background: var(--sl-color-bg-nav);
+  }
+  .help-ask .chat-button {
+    margin-block: 0.5rem;
+  }
+  .help-ask a {
+    color: var(--sl-color-text-accent);
+  }
+  .help-small {
+    font-size: var(--sl-text-xs);
+  }
+  .help [data-help-resume] {
+    margin-top: 1.5rem;
+  }
+  /* The conversation scrolls and the question box stays in view. */
+  .help-chat {
+    display: flex;
+  }
+  .help .chat {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  .help .chat textarea {
+    height: 4.5rem;
+  }
+  .help .chat-log {
+    flex: 1;
+    min-height: 5rem;
+    max-height: none;
+  }
+</style>
