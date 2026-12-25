@@ -4,11 +4,11 @@ title: "Git says \"Please tell me who you are\""
 
 ## What you see
 
-An error that starts with **Author identity unknown** and **Please tell me who you are**, usually when Claude tries to save (commit) your work.
+An error that starts with **Author identity unknown** and **Please tell me who you are**, usually when Claude tries to save ([commit](../glossary.md#commit)) your work.
 
 ## Why it happens
 
-Every saved version in Git records who made it. Git doesn't know your name and email yet.
+Every saved version in [Git](../glossary.md#git) records who made it. Git doesn't know your name and email yet.
 
 ## Fix: ask Claude
 

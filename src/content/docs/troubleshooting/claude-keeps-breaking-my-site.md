@@ -14,7 +14,7 @@ Claude makes each change on its own, without a plan for the whole site. In a lon
 
 1. **Stop prompting.** Another rephrased request usually makes it worse and uses up your allowance.
 2. **Go back to the last version that worked.** Ask Claude: *"Show me my recent commits in plain language, then take me back to the last one where the site worked."* (Session 2's time travel.)
-3. **Start a fresh conversation** with the [fresh start prompt](../prompts/fresh-start.md). It asks Claude to read your CLAUDE.md, explain how your site is organised, and plan before changing anything.
+3. **Start a fresh conversation** with the [fresh start prompt](../prompts/fresh-start.md). It asks Claude to read your [CLAUDE.md](../glossary.md#claudemd), explain how your site is organised, and plan before changing anything.
 4. **One change at a time.** Name the file and the section, and say "leave everything else as it is". Commit as soon as it works.
 
 If you're out of usage, see [I used up my Claude usage and hit a wall](usage-limit-reached.md).

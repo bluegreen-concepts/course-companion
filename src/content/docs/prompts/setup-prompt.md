@@ -54,7 +54,7 @@ When I ask for learning resources, prefer the course companion's list at <https:
 ## What this prompt does
 
 - Checks your computer and your `my-site` folder.
-- Makes sure **Git** is installed and knows your name and email (you'll need that in session 2).
+- Makes sure **[Git](../glossary.md#git)** is installed and knows your name and email (you'll need that in session 2).
 - Creates a **CLAUDE.md** file in your folder. Claude reads this file every time you start a session in that folder, so it remembers the course rules: explain things plainly, front end only, keep it simple. You can open it and read it; it's plain text. The same text is in [course-CLAUDE.md](course-CLAUDE.md).
 
 It doesn't install anything except Git, and it asks before every step.

@@ -4,9 +4,12 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fillDefinitions, readGlossary } from "../../src/lib/glossary.mjs";
 
 const docs = fileURLToPath(new URL("../../src/content/docs/", import.meta.url));
 const out = fileURLToPath(new URL("../generated/", import.meta.url));
+
+const definitions = readGlossary();
 
 // Pages with nothing for the assistant to use.
 const skip = new Set(["ask.mdx"]);
@@ -20,7 +23,7 @@ export function pageAddress(file) {
 export function toKnowledge(file, source) {
   const [, frontMatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const title = frontMatter.match(/^title:\s*(.*)$/m)[1].replace(/^"(.*)"$/, "$1").replaceAll('\\"', "'");
-  const text = body
+  const text = fillDefinitions(body, definitions, file)
     // Website building blocks (.mdx pages): keep the words, drop the tags.
     .replace(/^import .*$/gm, "")
     .replace(/<TabItem label="([^"]*)"[^>]*>/g, "**$1:**")

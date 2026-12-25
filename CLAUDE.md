@@ -13,7 +13,7 @@ This repository is read by non-technical students in PSYCH 350VC, *Creating Digi
 - After each step that can fail, add a **You're done when** line describing exactly what the student should see. This mirrors the course's "what, where, and how you'll know it worked" prompting habit.
 - Use the exact button, menu and error text in **bold** or `code`, so students can match it on screen.
 - Reassure without being cute. "This is normal" is fine; jokes age badly.
-- Use the course's vocabulary lists (browser, file, folder, path, terminal, LLM, prompt, local, Git, repo, commit…) and don't introduce engineering words the course hasn't reached yet.
+- Use the course's vocabulary, which is the [glossary](src/content/docs/glossary.md), grouped by session. Don't introduce engineering words the course hasn't reached yet.
 
 ## Accuracy
 
@@ -41,6 +41,10 @@ Every page lives under `src/content/docs/` and becomes a page on the website (bu
 
 - Pages that need Starlight components (tabs, cards, steps) use the `.mdx` extension and import them at the top. Use tabs with `syncKey="os"` for Mac and Windows differences, so the student's choice carries across pages. Keep everything else as plain `.md`.
 - Link between pages with relative links to the `.md` file (`../setup/mac.md`), so the links work both on GitHub and on the website.
+- `glossary.md`: the only place a definition is written. Each `###` heading is a word and the first paragraph under it is its definition, in plain text. Everything after that paragraph shows only on the glossary page. When another page needs a definition, reuse it instead of writing a new one:
+  - `[branch](../glossary.md#branch)` links the word and shows its definition when a student points at it. Link a word the first time it matters on a page, not every time.
+  - `**Branch:** [meaning](../glossary.md#branch "definition")` is replaced by the definition on the website.
+  - The build stops if a page uses a word that isn't in the glossary. Renaming a heading changes its link, so search for the old one first.
 - `setup/`: one page per setup path.
 - `guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
 - `troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `troubleshooting/index.md`.

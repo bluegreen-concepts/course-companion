@@ -6,3 +6,26 @@
   --sl-color-asides-border: var(--sl-color-green);
   background-color: var(--sl-color-green-low);
 }
+
+/* Glossary words: a dotted underline, and a box with the definition. */
+.sl-markdown-content a[data-definition] {
+  color: inherit;
+  text-decoration: underline dotted var(--sl-color-text-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+#glossary-popup {
+  position: fixed;
+  z-index: 20;
+  width: max-content;
+  max-width: min(22rem, calc(100vw - 1.5rem));
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--sl-color-gray-4);
+  border-radius: 0.5rem;
+  background-color: var(--sl-color-bg-nav);
+  color: var(--sl-color-white);
+  box-shadow: var(--sl-shadow-md);
+  font-size: var(--sl-text-sm);
+  line-height: 1.5;
+}

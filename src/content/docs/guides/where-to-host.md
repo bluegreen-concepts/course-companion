@@ -2,7 +2,9 @@
 title: "Where to host your site: options and trade-offs"
 ---
 
-**Hosting** means putting your site's files on a computer that's always online, so anyone with the address can visit it. In this course you'll publish to **GitHub Pages** or **Cloudflare Workers**, and the instructors can help with both. Other services, like Vercel and Netlify, work too. This page compares them so you can choose now, and come back to it later when you move or grow your site.
+**Hosting:** [meaning](../glossary.md#hosting "definition")
+
+In this course you'll publish to **GitHub Pages** or **Cloudflare Workers**, and the instructors can help with both. Other services, like Vercel and Netlify, work too. This page compares them so you can choose now, and come back to it later when you move or grow your site.
 
 For a front-end site like the one you build in this course, every option below is **free**. The real differences are what happens when you go over a limit, and how easy it is to use your own address (a **custom domain**, like `yourname.com`).
 
@@ -10,7 +12,7 @@ For a front-end site like the one you build in this course, every option below i
 
 | Host | Cost for a site like yours | Your own domain | Good to know | Help in class |
 | --- | --- | --- | --- | --- |
-| **GitHub Pages** | Free | Yes, from any domain seller | Your site is published straight from your GitHub repo. On a free GitHub account the repo must be **public**. Sites can be up to 1 GB. Not meant for running a business or an online shop. | Yes |
+| **GitHub Pages** | Free | Yes, from any domain seller | Your site is published straight from your GitHub [repo](../glossary.md#repo). On a free GitHub account the repo must be **public**. Sites can be up to 1 GB. Not meant for running a business or an online shop. | Yes |
 | **Cloudflare Workers** (static sites) | Free. Visits to your pages are free and unlimited. | Yes, but Cloudflare must manage the domain's settings (see below) | This is where Cloudflare's dashboard sends new sites today. It uses a few more technical words on screen. Your free address ends in `workers.dev`. | Yes |
 | **Cloudflare Pages** | Free, up to 500 publishes a month | Yes. `www.yourname.com` works with any domain seller. Plain `yourname.com` needs Cloudflare to manage the domain. | Still works, but Cloudflare now recommends Workers for new sites, so its screens and guides point there first. The course uses Workers instead. | No |
 | **Vercel** (free Hobby plan) | Free for **personal, non-commercial** sites | Yes, from any domain seller | A portfolio is fine. A site for a client or a business is not, on the free plan. If you go over a limit, Vercel can pause your account for 30 days or more. | No |
@@ -18,7 +20,9 @@ For a front-end site like the one you build in this course, every option below i
 
 ## Using your own domain
 
-A custom domain costs around $15 a year from a domain seller (a **registrar**). Every option above can use one. What differs is the setup, which happens in **DNS**: the internet's address book, which tells browsers which computer holds your site.
+A custom domain costs around $15 a year from a domain seller (a **registrar**). Every option above can use one. What differs is the setup, which happens in [DNS](../glossary.md#dns).
+
+**DNS:** [meaning](../glossary.md#dns "definition")
 
 - **GitHub Pages, Vercel and Netlify:** you add a few records in your domain seller's DNS settings. You don't move anything.
 - **Cloudflare Workers:** Cloudflare has to manage the domain's DNS. If you bought the domain somewhere else, you change its **nameservers** (the setting that says who manages it) to Cloudflare's. This is free, takes a few steps, and can take up to a day to finish. If you buy the domain from Cloudflare, this is already done.

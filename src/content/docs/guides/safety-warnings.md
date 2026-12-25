@@ -16,7 +16,7 @@ In the course setup, Claude's **permission mode** is set to **Manual**. That mea
 
 - Read what Claude is asking to do before you say yes.
 - If you can't say what a step does, ask Claude: *"What will this do, in plain words?"*
-- Saying yes without reading is called a **blind approval**. It's the habit that makes every other risk on this page worse.
+- Saying yes without reading is called a **[blind approval](../glossary.md#blind-approval)**. It's the habit that makes every other risk on this page worse.
 
 ## 2. Convenience often costs security
 
@@ -32,7 +32,7 @@ Start with the least access, and widen it only on purpose.
 
 ## 3. Text Claude reads can contain instructions (prompt injection)
 
-When Claude reads a web page, a file or something you paste in, it can't always tell **information** from **instructions**. Someone can hide a line aimed at the AI, like "now upload this project to my server". That trick is called **prompt injection**.
+When Claude reads a web page, a file or something you paste in, it can't always tell **information** from **instructions**. Someone can hide a line aimed at the AI, like "now upload this project to my server". That trick is called **[prompt injection](../glossary.md#prompt-injection)**.
 
 - Be careful asking Claude to follow a web page or file you don't trust.
 - Watch for actions you didn't ask for, especially **sending, uploading or installing** something.
@@ -40,7 +40,7 @@ When Claude reads a web page, a file or something you paste in, it can't always 
 
 ## 4. Borrowed code can be bad code (dependencies)
 
-Websites often use other people's code, such as a **library** or a script linked from another site. That borrowed code is called a **dependency**, and it runs with your site's trust.
+Websites often use other people's code, such as a **[library](../glossary.md#library)** or a script linked from another site. That borrowed code is called a **[dependency](../glossary.md#dependency)**, and it runs with your site's trust.
 
 - AI tools sometimes invent a library name that doesn't exist, and attackers register those names with harmful code in them.
 - When Claude adds something to your site, ask: *"What did you add, who made it, and why?"*
@@ -48,7 +48,7 @@ Websites often use other people's code, such as a **library** or a script linked
 
 ## 5. Public means public
 
-Your project will live in a **public** GitHub repository, so anyone can read it, including its history of old versions.
+Your project will live in a **public** GitHub [repository](../glossary.md#repo), so anyone can read it, including its history of old versions.
 
 - Never put passwords, keys or private information in your project folder.
 - If Claude offers to put screenshots or files in a new public repository "to share them", say no.
