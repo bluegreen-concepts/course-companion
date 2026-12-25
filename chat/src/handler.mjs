@@ -10,6 +10,7 @@
 
 import { actualMicros, worstCaseMicros } from "./cost.mjs";
 import { reserve } from "./limits.mjs";
+import { MAX_LOOKUPS, openPages, openPagesTool } from "./pages.mjs";
 import { readChatRequest } from "./request.mjs";
 
 const STATUS = {
@@ -22,7 +23,7 @@ const STATUS = {
   unavailable: 503,
 };
 
-export function createHandler({ config, store, anthropic, systemPrompt, log = console }) {
+export function createHandler({ config, store, anthropic, systemPrompt, pages, log = console }) {
   const worstCase = worstCaseMicros(config, systemPrompt);
   const maxBodyBytes = config.maxHistoryBytes * 2 + 10_000;
 
@@ -86,26 +87,56 @@ export function createHandler({ config, store, anthropic, systemPrompt, log = co
         };
         let started = false;
         try {
-          const stream = anthropic.messages.stream(
-            {
-              model: config.model,
-              max_tokens: config.maxOutputTokens,
-              output_config: { effort: "low" },
-              system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
-              messages: parsed.messages,
-            },
-            // A retry could be billed twice while we count it once.
-            { maxRetries: 0, timeout: 60_000 },
-          );
-          for await (const event of stream) {
-            started = true;
-            if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
-              send({ type: "text", text: event.delta.text });
+          const messages = [...parsed.messages];
+          let cost = 0;
+          let lookups = 0;
+          let message;
+          while (true) {
+            const stream = anthropic.messages.stream(
+              {
+                model: config.model,
+                max_tokens: config.maxOutputTokens,
+                output_config: { effort: "low" },
+                system: [{ type: "text", text: systemPrompt, cache_control: { type: "ephemeral" } }],
+                tools: [openPagesTool],
+                // Out of lookups: answer with what it has.
+                tool_choice: { type: lookups < MAX_LOOKUPS ? "auto" : "none" },
+                messages,
+              },
+              // A retry could be billed twice while we count it once.
+              { maxRetries: 0, timeout: 60_000 },
+            );
+            let wrote = false;
+            for await (const event of stream) {
+              started = true;
+              if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+                send({ type: "text", text: event.delta.text });
+                wrote = true;
+              }
             }
+            message = await stream.finalMessage();
+            cost += actualMicros(config, message.usage);
+            if (message.stop_reason !== "tool_use" || lookups === MAX_LOOKUPS) break;
+
+            lookups++;
+            if (wrote) send({ type: "text", text: "\n\n" });
+            const calls = message.content.filter((block) => block.type === "tool_use");
+            // One lookup's worth of text, however many calls it made at once.
+            const addresses = calls.flatMap(({ input }) => (Array.isArray(input?.addresses) ? input.addresses : []));
+            const text = openPages(pages, { addresses });
+            messages.push(
+              { role: "assistant", content: message.content },
+              {
+                role: "user",
+                content: calls.map(({ id }, i) => ({
+                  type: "tool_result",
+                  tool_use_id: id,
+                  content: i === 0 ? text : "Included in the first result.",
+                })),
+              },
+            );
           }
-          const message = await stream.finalMessage();
-          const cost = actualMicros(config, message.usage);
-          log.info(JSON.stringify({ event: "answered", stop: message.stop_reason, micros: cost }));
+          log.info(JSON.stringify({ event: "answered", stop: message.stop_reason, lookups, micros: cost }));
           // If this fails the larger amount stays counted, and the student still has their answer.
           await hold.settle(cost).catch(() => log.error("settle failed"));
           send({
@@ -113,6 +144,7 @@ export function createHandler({ config, store, anthropic, systemPrompt, log = co
             stop: message.stop_reason,
             turnsLeft: parsed.turnsLeft,
             messagesLeft: hold.messagesLeft,
+            lookups,
           });
         } catch (error) {
           log.error("answer failed", error.name, error.status ?? "");

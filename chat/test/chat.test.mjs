@@ -6,13 +6,15 @@ import { loadConfig } from "../src/config.mjs";
 import { actualMicros, worstCaseMicros } from "../src/cost.mjs";
 import { createHandler } from "../src/handler.mjs";
 import { periods } from "../src/periods.mjs";
+import { loadPages, MAX_LOOKUP_BYTES, openPages } from "../src/pages.mjs";
 import { loadSystemPrompt } from "../src/prompt.mjs";
 import { respond } from "../src/respond.mjs";
 import { fakeModel, localStore } from "./helpers.mjs";
 
 const ORIGIN = "https://course.example";
 const quiet = { info() {}, error() {} };
-const systemPrompt = loadSystemPrompt();
+const pages = loadPages();
+const systemPrompt = loadSystemPrompt(pages);
 let store;
 
 beforeEach(async () => {
@@ -23,7 +25,7 @@ after(() => store.close());
 
 function setup(env = {}, model = fakeModel()) {
   const config = loadConfig({ ALLOWED_ORIGINS: ORIGIN, ...env });
-  const handle = createHandler({ config, store, anthropic: model, systemPrompt, log: quiet });
+  const handle = createHandler({ config, store, anthropic: model, systemPrompt, pages, log: quiet });
   const ask = (body, headers = {}) =>
     handle(
       new Request("https://chat.example/", {
@@ -53,7 +55,7 @@ test("answers, and records the real cost instead of the set-aside amount", async
   const { ask, totals, config, model } = setup();
   const got = await events(await ask(question()));
   assert.equal(got.filter((e) => e.type === "text").map((e) => e.text).join(""), "Hello there.");
-  assert.deepEqual(got.at(-1), { type: "done", stop: "end_turn", turnsLeft: 9, messagesLeft: 29 });
+  assert.deepEqual(got.at(-1), { type: "done", stop: "end_turn", turnsLeft: 9, messagesLeft: 29, lookups: 0 });
   const cost = actualMicros(config, { input_tokens: 20, cache_read_input_tokens: 25_000, output_tokens: 200 });
   assert.deepEqual(await totals(), { day: cost, week: cost });
   assert.equal(model.calls[0].system[0].cache_control.type, "ephemeral");
@@ -146,7 +148,7 @@ test("if the counters can't be reached, the message isn't sent", async () => {
   const model = fakeModel();
   const config = loadConfig({ ALLOWED_ORIGINS: ORIGIN });
   const broken = { addWithin: async () => { throw new Error("down"); }, adjust: async () => {} };
-  const handle = createHandler({ config, store: broken, anthropic: model, systemPrompt, log: quiet });
+  const handle = createHandler({ config, store: broken, anthropic: model, systemPrompt, pages, log: quiet });
   const response = await handle(
     new Request("https://chat.example/", { method: "POST", headers: { origin: ORIGIN }, body: JSON.stringify(question()) }),
   );
@@ -184,10 +186,43 @@ test("refuses to start if prompts could reach the higher price", () => {
   assert.throws(() => setup({ MAX_HISTORY_BYTES: "90000" }), /prices go up/);
 });
 
-test("the assistant reads every page, with links it can pass on", () => {
-  assert.match(systemPrompt, /<page address="\/setup\/windows\/"/);
-  assert.doesNotMatch(systemPrompt, /\]\(\.\.?\//); // no leftover ../page.md links
-  assert.doesNotMatch(systemPrompt, /^import /m);
+test("the assistant can open every page, with links it can pass on", () => {
+  for (const { address, text } of pages) {
+    assert.ok(systemPrompt.includes(`- ${address} `), address);
+    assert.ok(openPages(pages, { addresses: [address] }).includes(text), `${address} is too long to open`);
+    assert.doesNotMatch(text, /\]\(\.\.?\//); // no leftover ../page.md links
+    assert.doesNotMatch(text, /^import /m);
+  }
+});
+
+test("opens the pages it asks for, then answers, and counts every call", async () => {
+  const model = fakeModel({ lookups: [["/setup/mac/"], ["/troubleshooting/"]] });
+  const { ask, totals, config } = setup({}, model);
+  const got = await events(await ask(question()));
+  assert.equal(got.at(-1).lookups, 2);
+  assert.equal(got.filter((e) => e.type === "text").map((e) => e.text).join(""), "Hello there.");
+  const [, assistant, result] = model.calls[1].messages;
+  assert.equal(result.content[0].tool_use_id, assistant.content[0].id);
+  assert.match(result.content[0].content, /<page address="\/setup\/mac\/"/);
+  const lookup = actualMicros(config, { input_tokens: 20, cache_read_input_tokens: 2_000, output_tokens: 50 });
+  const answer = actualMicros(config, { input_tokens: 20, cache_read_input_tokens: 25_000, output_tokens: 200 });
+  assert.equal((await totals()).day, lookup * 2 + answer);
+});
+
+test("it has to answer after two lookups", async () => {
+  const model = fakeModel({ lookups: [["/"], ["/"], ["/"], ["/"]] });
+  const got = await events(await setup({}, model).ask(question()));
+  assert.equal(got.at(-1).stop, "end_turn");
+  assert.deepEqual(model.calls.map((call) => call.tool_choice.type), ["auto", "auto", "none"]);
+});
+
+test("a lookup can't return too much, or anything but pages", () => {
+  const big = ["/a/", "/b/", "/c/"].map((address) => ({ address, title: "Big", text: "x".repeat(10_000) }));
+  const text = openPages(big, { addresses: big.map((page) => page.address) });
+  assert.ok(Buffer.byteLength(text) < MAX_LOOKUP_BYTES + 200);
+  assert.match(text, /\/c\/ didn't fit/);
+  for (const input of [undefined, {}, { addresses: "x" }, { addresses: [] }]) assert.match(openPages(pages, input), /Give a list/);
+  assert.match(openPages(pages, { addresses: ["../../etc/passwd", null] }), /no page at/);
 });
 
 test("Lambda sends the status and headers even when a reply is empty, as browsers' permission checks are", async () => {

@@ -20,7 +20,7 @@ const response = await fetch(CHAT_URL, {
   headers: { origin: ORIGIN, "content-type": "application/json" },
   body: JSON.stringify({
     userId: randomUUID(),
-    messages: [{ role: "user", content: "I'm on Windows. Which page do I follow to set up my computer?" }],
+    messages: [{ role: "user", content: "I'm on Windows. Which page do I follow to set up my computer, and what does it have me install first?" }],
   }),
 });
 const body = await response.text();
@@ -35,3 +35,4 @@ const answer = events.filter((e) => e.type === "text").map((e) => e.text).join("
 console.log(answer);
 if (events.at(-1).type !== "done") throw new Error(`The answer didn't finish: ${JSON.stringify(events.at(-1))}`);
 if (!answer.includes("/setup/windows/")) throw new Error("The answer doesn't link to the Windows setup page");
+if (!events.at(-1).lookups) throw new Error("The assistant answered without opening a page");
