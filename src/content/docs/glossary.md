@@ -75,7 +75,7 @@ A tool on your computer that remembers every version of a project you save with 
 
 ### GitHub
 
-A website that keeps a copy of your project, so you can share it, work with others and publish it.
+A website that keeps a copy of your project online.
 
 ### Main
 
