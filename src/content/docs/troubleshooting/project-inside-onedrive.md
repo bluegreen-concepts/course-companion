@@ -4,7 +4,7 @@ title: "My project is inside OneDrive (or iCloud Drive)"
 
 ## What you see
 
-Your `my-site` folder path includes **OneDrive** (Windows) or is in iCloud Drive's synced Desktop or Documents (Mac). You may notice files that seem locked, changes that don't stick, or duplicate files with your computer's name added.
+Your `my-site` folder [path](../glossary.md#path) includes **OneDrive** (Windows) or is in iCloud Drive's synced Desktop or Documents (Mac). You may notice files that seem locked, changes that don't stick, or duplicate files with your computer's name added.
 
 ## Why it happens
 

@@ -9,19 +9,19 @@ These words describe how people, and AI, change the same project without losing 
 
 | Word | What it is | What it does for you |
 | --- | --- | --- |
-| **Git** | A tool on your computer that remembers every saved version of a project | You can always go back |
-| **GitHub** | A website that keeps a copy of your project | You can share it, work with others, and publish it |
-| **Repo** (repository) | A project folder that Git keeps the history of | Everything about the project lives in one place |
-| **Commit** | A saved snapshot, with a note about what changed | A safe point to return to |
-| **main** | The branch that holds the version everyone agrees on | You always know which version is the real one |
-| **Branch** | A separate line of work that starts from a snapshot | You can try an idea without risking what works |
-| **Checkout** | Switching your folder to a branch or an older snapshot | You can look at, or work on, a different version |
-| **Push** | Sending your commits up to GitHub | Your partner can get them, and you have a backup |
-| **Pull** | Bringing the latest commits down to your computer | You work from the current version, not an old one |
-| **Pull request** (PR) | A request to bring one branch into another | Someone can look before it counts |
-| **Merge** | Combining the changes from two branches | Separate work becomes one version |
-| **Merge conflict** | Two branches changed the same lines | You decide, instead of a tool guessing |
-| **Worktree** | A second folder showing another branch of the same project | Two pieces of work can happen side by side |
+| **Git** | [meaning](../glossary.md#git "definition") | You can always go back |
+| **GitHub** | [meaning](../glossary.md#github "definition") | You can share it, work with others, and publish it |
+| **Repo** | [meaning](../glossary.md#repo "definition") | Everything about the project lives in one place |
+| **Commit** | [meaning](../glossary.md#commit "definition") | A safe point to return to |
+| **main** | [meaning](../glossary.md#main "definition") | You always know which version is the real one |
+| **Branch** | [meaning](../glossary.md#branch "definition") | You can try an idea without risking what works |
+| **Checkout** | [meaning](../glossary.md#checkout "definition") | You can look at, or work on, a different version |
+| **Push** | [meaning](../glossary.md#push "definition") | Your partner can get them, and you have a backup |
+| **Pull** | [meaning](../glossary.md#pull "definition") | You work from the current version, not an old one |
+| **Pull request** | [meaning](../glossary.md#pull-request "definition") | Someone can look before it counts |
+| **Merge** | [meaning](../glossary.md#merge "definition") | Separate work becomes one version |
+| **Merge conflict** | [meaning](../glossary.md#merge-conflict "definition") | You decide, instead of a tool guessing |
+| **Worktree** | [meaning](../glossary.md#worktree "definition") | Two pieces of work can happen side by side |
 
 ## What each one is for
 

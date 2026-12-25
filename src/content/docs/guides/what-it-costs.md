@@ -8,7 +8,7 @@ title: "What this course costs"
 | **GitHub account** | Free | Yes |
 | **Publishing your site** on GitHub Pages or Cloudflare | Free | Yes (one of the two) |
 | **Git, the Claude Desktop app** | Free to install | Yes |
-| **Custom domain** (for example `yourname.com`) | Around $15 per year | No. Optional walkthrough in session 3. |
+| **Custom [domain](../glossary.md#domain)** (for example `yourname.com`) | Around $15 per year | No. Optional walkthrough in session 3. |
 | **Claude usage credits or the Max plan** | Pay-as-you-go, or $100 per month for Max | No. See [Make your Claude usage last](make-your-usage-last.md) first. |
 
 You can cancel Claude Pro after the course from your Claude settings. If you keep your site on GitHub Pages or Cloudflare, it stays online for free.

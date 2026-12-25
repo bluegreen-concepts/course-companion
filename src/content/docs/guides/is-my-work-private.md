@@ -6,7 +6,7 @@ Short answer: your **website** is public on purpose, your **Claude conversations
 
 ## Your website and repository: public
 
-Your capstone lives in a public GitHub repository, and your site is on the public internet. Anyone can read both, including old versions in the repository's history. That's normal for a portfolio, and it's why nothing private belongs in your project folder.
+Your capstone lives in a public GitHub [repository](../glossary.md#repo), and your site is on the public internet. Anyone can read both, including old versions in the repository's history. That's normal for a portfolio, and it's why nothing private belongs in your project folder.
 
 ## Your Claude conversations: your choice on training
 

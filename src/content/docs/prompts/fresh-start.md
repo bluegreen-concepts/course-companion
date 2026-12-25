@@ -2,7 +2,7 @@
 title: "Fresh start prompt"
 ---
 
-Use this when a conversation with Claude has gone in circles, or after your usage resets. Starting a fresh conversation isn't starting over: your files, your history and your CLAUDE.md are all still there.
+Use this when a conversation with Claude has gone in circles, or after your usage resets. Starting a fresh conversation isn't starting over: your files, your history and your [CLAUDE.md](../glossary.md#claudemd) are all still there.
 
 1. Click **New session** in the Code tab (keep your `my-site` folder open).
 2. Copy the prompt below, fill in the two lines in square brackets, and paste it in.

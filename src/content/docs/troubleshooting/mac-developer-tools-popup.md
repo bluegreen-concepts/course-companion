@@ -8,7 +8,7 @@ A pop-up says the **git** command requires the **command line developer tools**,
 
 ## Why it happens
 
-Macs don't come with Git ready to use. Apple provides it in a free package called the command line developer tools. The first time anything uses Git, your Mac offers to install it.
+Macs don't come with [Git](../glossary.md#git) ready to use. Apple provides it in a free package called the command line developer tools. The first time anything uses Git, your Mac offers to install it.
 
 ## Fix
 

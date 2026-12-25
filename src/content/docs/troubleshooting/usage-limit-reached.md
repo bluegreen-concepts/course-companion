@@ -8,7 +8,7 @@ Claude says you've **reached your usage limit**, tells you when it will reset, o
 
 ## Why it happens
 
-Claude Pro includes a set amount of use. It's measured in **tokens** (small pieces of text: roughly, every word you send, every word Claude writes, and every file it reads). Your allowance refills every **five hours**, and there is also a **weekly** limit. Chat at claude.ai and the Code tab share the same allowance.
+Claude Pro includes a set amount of use. It's measured in **[tokens](../glossary.md#token)** (small pieces of text: roughly, every word you send, every word Claude writes, and every file it reads). Your allowance refills every **five hours**, and there is also a **weekly** limit. Chat at claude.ai and the Code tab share the same allowance.
 
 Long conversations use up the allowance much faster than short ones, because Claude re-reads the whole conversation each time you send a message. See [Make your Claude usage last](../guides/make-your-usage-last.md).
 
@@ -16,7 +16,7 @@ Long conversations use up the allowance much faster than short ones, because Cla
 
 1. **Check when it resets.** Go to [claude.ai](https://claude.ai), then **Settings → Usage**. It shows how much you've used and when it refills.
 2. **Use the wait.** Write your next prompts in a note so they're ready: what you want, where on the page, and how you'll know it worked. Clear prompts use fewer tokens.
-3. **When it resets, start a fresh session** in the Code tab rather than continuing a very long one. Your files and your CLAUDE.md are still there; Claude picks them up again.
+3. **When it resets, start a fresh session** in the Code tab rather than continuing a very long one. Your files and your [CLAUDE.md](../glossary.md#claudemd) are still there; Claude picks them up again.
 4. **Due tonight and stuck?** Tell the instructors. Don't stay up waiting.
 
 ### What about buying more?

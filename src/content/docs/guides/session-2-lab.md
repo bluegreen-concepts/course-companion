@@ -5,7 +5,7 @@ description: "The step-by-step guide to the session 2 paired lab, with every pro
 
 In this lab, you and a partner build one small browser game in one shared project. You'll land a simple version first, then expand it: six looks, one new feature, and one disagreement to settle.
 
-Keep this page open during class. Seth will tell you when to start each step and when to stop and talk. New word? See [Git and GitHub in plain words](git-in-plain-words.md).
+Keep this page open during class. Seth will tell you when to start each step and when to stop and talk. New word? Look it up in the [glossary](../glossary.md), or see [Git and GitHub in plain words](git-in-plain-words.md).
 
 :::note
 Not yet confirmed in a dry run: the prompts and the first sign-in to GitHub from your computer. If your screen doesn't match, call an instructor over.
@@ -35,13 +35,13 @@ You have one game, six themes and one mechanic written down, with a name beside 
 
 ## Step 2: Make the repo and connect Claude
 
-About 20 minutes. A **repo** (short for repository) is a project folder that keeps its whole history.
+About 20 minutes. **Repo:** [meaning](../glossary.md#repo "definition")
 
 **Partner A, on github.com:**
 
 1. At the top right of the page, open the menu for creating things and click **New repository**.
 2. Name it after your game, all lowercase with dashes, like `reef-rumble`.
-3. Choose **Public**, and turn on the option to add a README. A README is a page that describes the project.
+3. Choose **Public**, and turn on the option to add a README. (**README:** [meaning](../glossary.md#readme "definition"))
 4. Click **Create repository**.
 5. Open **Settings**, then **Collaborators**, then **Add people**. Find your partner's username and add them.
 
@@ -105,7 +105,7 @@ The folders are called `tic-tac-toe`, `snake` and `memory-match`.
 
 ## Step 4: Try six themes on six branches
 
-About 15 minutes. A **branch** is a separate copy of the project where you can try something without touching the version that works.
+About 15 minutes. **Branch:** [meaning](../glossary.md#branch "definition")
 
 Each partner makes three:
 
@@ -157,7 +157,10 @@ Each branch works by itself: one looks great, the other does something new.
 
 ## Step 6: Merge the theme, then the mechanic
 
-About 10 minutes. **Merging** brings the changes from one branch into another. A **pull request** asks for that merge and gives your partner a chance to look first.
+About 10 minutes. Two words for this step:
+
+- **Merge:** [meaning](../glossary.md#merge "definition")
+- **Pull request:** [meaning](../glossary.md#pull-request "definition")
 
 **The theme first, on github.com:**
 
@@ -178,7 +181,7 @@ If GitHub says the mechanic can merge without conflicts, that's fine too. Ask Cl
 
 ## Step 7: Talk about the conflict, then resolve it
 
-About 10 minutes. A **merge conflict** means two branches changed the same lines, and Git needs a person to choose. Nothing is broken.
+About 10 minutes. **Merge conflict:** [meaning](../glossary.md#merge-conflict "definition")
 
 **Talk first, without Claude:**
 

@@ -6,8 +6,8 @@ Claude Pro gives you a set amount of use that refills every five hours, plus a w
 
 ## Tokens and context, in plain words
 
-- **Tokens** are the small pieces of text Claude reads and writes, roughly a word or part of a word each. Everything counts: your messages, Claude's replies, and every file Claude opens.
-- **Context** is everything Claude is holding in mind in the current conversation: all the messages so far, plus the files it has read.
+- **Token:** [meaning](../glossary.md#token "definition") Everything counts: your messages, Claude's replies, and every file Claude opens.
+- **Context:** [meaning](../glossary.md#context "definition")
 - **Each new message, Claude re-reads the whole context.** So message 50 in a long session costs far more than message 5, even if it's the same short question.
 - Context has a maximum size. In a very long session Claude may summarise older parts to make room, and can lose details along the way. That's another reason long sessions drift.
 
