@@ -8,10 +8,12 @@ import { Readable } from "node:stream";
 import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
 import { loadConfig } from "../src/config.mjs";
 import { createHandler } from "../src/handler.mjs";
+import { loadPages } from "../src/pages.mjs";
 import { loadSystemPrompt } from "../src/prompt.mjs";
 import { fakeModel, localStore } from "../test/helpers.mjs";
 
 const port = Number(process.env.PORT || 8787);
+const pages = loadPages();
 const config = loadConfig({ ALLOWED_ORIGINS: "http://localhost:4321", ...process.env });
 const demoAnswer = `This is the **stand-in assistant**, so you can try the page for free.
 
@@ -30,7 +32,8 @@ const handle = createHandler({
   anthropic: process.env.CHAT_REAL_MODEL
     ? new AnthropicBedrock({ awsRegion: config.region })
     : fakeModel({ text: demoAnswer, pauseMs: 25 }),
-  systemPrompt: loadSystemPrompt(),
+  systemPrompt: loadSystemPrompt(pages),
+  pages,
 });
 
 createServer(async (req, res) => {

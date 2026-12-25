@@ -3,16 +3,19 @@
 import AnthropicBedrock from "@anthropic-ai/bedrock-sdk";
 import { loadConfig } from "./config.mjs";
 import { createHandler } from "./handler.mjs";
+import { loadPages } from "./pages.mjs";
 import { loadSystemPrompt } from "./prompt.mjs";
 import { respond } from "./respond.mjs";
 import { createUsageStore } from "./usage-store.mjs";
 
+const pages = loadPages();
 const config = loadConfig();
 const handle = createHandler({
   config,
   store: createUsageStore({ table: config.table }),
   anthropic: new AnthropicBedrock({ awsRegion: config.region }),
-  systemPrompt: loadSystemPrompt(),
+  systemPrompt: loadSystemPrompt(pages),
+  pages,
 });
 
 // `awslambda` is provided by the Lambda Node.js runtime.

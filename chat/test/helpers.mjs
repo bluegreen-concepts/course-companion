@@ -35,14 +35,28 @@ export async function localStore() {
   };
 }
 
-// Stands in for Claude. `usage` is what it reports; `fail` throws before or partway through.
-export function fakeModel({ text = "Hello there.", usage, fail, pauseMs = 0 } = {}) {
+// Stands in for Claude. `lookups` is the pages it opens, one list per lookup, before it answers. `usage` is what it reports; `fail` throws before or partway through.
+export function fakeModel({ text = "Hello there.", lookups = [], usage, fail, pauseMs = 0 } = {}) {
   const calls = [];
   return {
     calls,
     messages: {
       stream(params) {
-        calls.push(params);
+        // Copied, because the real one is sent before the conversation grows.
+        calls.push({ ...params, messages: [...params.messages] });
+        const addresses = params.tool_choice.type === "auto" && lookups[calls.length - 1];
+        if (addresses) {
+          return {
+            async *[Symbol.asyncIterator]() {
+              yield { type: "message_start" };
+            },
+            finalMessage: async () => ({
+              stop_reason: "tool_use",
+              content: [{ type: "tool_use", id: `call-${calls.length}`, name: "open_pages", input: { addresses } }],
+              usage: usage ?? { input_tokens: 20, cache_read_input_tokens: 2_000, output_tokens: 50 },
+            }),
+          };
+        }
         return {
           async *[Symbol.asyncIterator]() {
             if (fail === "before") throw Object.assign(new Error("slow down"), { status: 429 });
@@ -54,6 +68,7 @@ export function fakeModel({ text = "Hello there.", usage, fail, pauseMs = 0 } = 
           },
           finalMessage: async () => ({
             stop_reason: "end_turn",
+            content: [{ type: "text", text }],
             usage: usage ?? { input_tokens: 20, cache_read_input_tokens: 25_000, output_tokens: 200 },
           }),
         };

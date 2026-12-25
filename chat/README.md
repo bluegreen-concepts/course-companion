@@ -2,7 +2,13 @@
 
 The service behind the **Ask the course assistant** page and the help button in the corner of every other page. It's kept apart from the website because the website is only files, and the chat needs somewhere to run and to count what it spends.
 
-A question goes from the page to one AWS Lambda function, which checks the limits, asks Claude on Amazon Bedrock, and streams the answer back. The assistant reads this repository's own pages (collected by `scripts/build-knowledge.mjs`) and follows [instructions.md](instructions.md).
+A question goes from the page to one AWS Lambda function, which checks the limits, asks Claude on Amazon Bedrock, and streams the answer back. It follows [instructions.md](instructions.md).
+
+## What it knows
+
+Every page of this website, and nothing else. `scripts/build-knowledge.mjs` collects the pages into one file that ships with the function, and changing a page on `main` publishes both the website and that file. There's no separate database to run or pay for.
+
+The assistant always gets a list of the pages, and opens the ones it needs (up to two lookups per question, in `src/pages.mjs`). So the site can grow without every question paying to read all of it.
 
 ## Limits
 
