@@ -49,3 +49,4 @@ Every page lives under `src/content/docs/` and becomes a page on the website (bu
 - `guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
 - `troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `troubleshooting/index.md`.
 - `prompts/`: text students paste into Claude. Keep these self-contained; students may paste them before anything else works.
+- `sessions/`: the course outline. Each `session-N/` folder has an overview (`index.mdx`) and a page each for `reading`, `lecture`, `activities` and `homework`. The plan comes from the decks and `docs/course-skeleton.md` in coding_course, so change both. This site is public: leave out speaker notes, answers to activities and the live demos. Name a reading without a link until Seth approves it.

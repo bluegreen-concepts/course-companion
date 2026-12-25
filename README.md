@@ -8,6 +8,7 @@ Help for students in **PSYCH 350VC, Creating Digital Experiences with AI**: setu
 
 | Folder or file | What's there |
 |---|---|
+| `src/content/docs/sessions/` | The course outline: one folder per session, with its reading, lecture notes, activities and homework |
 | `src/content/docs/setup/` | Step-by-step setup guides |
 | `src/content/docs/troubleshooting/` | One page per problem, named by what you see |
 | `src/content/docs/guides/` | Short explainers: usage and tokens, costs |
