@@ -3,6 +3,23 @@ import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import relativeLinks from "astro-rehype-relative-markdown-links";
 
+// The sidebar links for one class session. The pages are in src/content/docs/sessions/.
+function session(number, name) {
+  const page = (file) => `sessions/session-${number}${file}`;
+  const isLast = number === 7;
+  return {
+    label: `${number}. ${name}`,
+    collapsed: true,
+    items: [
+      { label: "Overview", slug: page("") },
+      ...(isLast ? [] : [{ label: "Reading", slug: page("/reading") }]),
+      { label: "Lecture notes", slug: page("/lecture") },
+      { label: "Activities", slug: page("/activities") },
+      { label: isLast ? "Final capstone" : "Homework", slug: page("/homework") },
+    ],
+  };
+}
+
 // The home page is index.mdx, which the link plugin turns into "/index/".
 // This sends those links to "/" instead.
 function homeLinks() {
@@ -36,6 +53,19 @@ export default defineConfig({
       sidebar: [
         // Shows up once the chat service has an address (see chat/README.md).
         ...(process.env.PUBLIC_CHAT_API ? [{ label: "Ask the course assistant", link: "/ask/" }] : []),
+        {
+          label: "Course outline",
+          items: [
+            { label: "All sessions", slug: "sessions" },
+            session(1, "Protect yourself"),
+            session(2, "Collaborate"),
+            session(3, "Go live"),
+            session(4, "Front end"),
+            session(5, "Content and data"),
+            session(6, "Test it"),
+            session(7, "Showcase"),
+          ],
+        },
         { label: "Get set up", items: [{ autogenerate: { directory: "setup" } }] },
         { label: "Prompts", items: [{ autogenerate: { directory: "prompts" } }] },
         { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },

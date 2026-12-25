@@ -10,6 +10,9 @@ const out = fileURLToPath(new URL("../generated/", import.meta.url));
 
 // Pages with nothing for the assistant to use.
 const skip = new Set(["ask.mdx"]);
+// Everything the assistant reads has to fit its size limit (src/cost.mjs), so from the
+// course outline it gets the list of sessions and the homework, not the other session pages.
+const skipSessionPages = /^sessions\/session-\d+\/(index|reading|lecture|activities)\.mdx?$/;
 
 // setup/mac.md -> /setup/mac/
 export function pageAddress(file) {
@@ -42,7 +45,7 @@ export function toKnowledge(file, source) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const files = readdirSync(docs, { recursive: true })
     .map((file) => file.replaceAll("\\", "/"))
-    .filter((file) => /\.mdx?$/.test(file) && !skip.has(file))
+    .filter((file) => /\.mdx?$/.test(file) && !skip.has(file) && !skipSessionPages.test(file))
     .sort();
   const knowledge = files.map((file) => toKnowledge(file, readFileSync(docs + file, "utf8"))).join("\n\n");
   mkdirSync(out, { recursive: true });
