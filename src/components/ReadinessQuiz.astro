@@ -258,7 +258,6 @@
 <style is:global>
   .quiz {
     border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
     padding: 1.5rem;
     margin-block: 1.5rem;
   }
@@ -282,6 +281,9 @@
     color: var(--sl-color-white);
     margin-top: 1.5rem;
   }
+  .quiz a {
+    color: var(--sl-color-text-accent);
+  }
   .quiz p,
   .quiz ol,
   .quiz ul {
@@ -296,7 +298,6 @@
     font-family: var(--__sl-font-mono);
     background: var(--sl-color-gray-6);
     padding: 0.5rem 0.75rem;
-    border-radius: 0.25rem;
     overflow-wrap: anywhere;
   }
   .quiz-options {
@@ -309,7 +310,6 @@
     align-items: flex-start;
     padding: 0.75rem;
     border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
     cursor: pointer;
   }
   .quiz-option:has(input:checked) {
@@ -333,7 +333,6 @@
     font: inherit;
     font-weight: 600;
     padding: 0.5rem 1.25rem;
-    border-radius: 999rem;
     border: 1px solid var(--sl-color-accent);
     background: var(--sl-color-accent);
     color: var(--sl-color-black);
@@ -360,7 +359,6 @@
     flex: 1 1 20rem;
     padding: 0.5rem 0.75rem;
     background: var(--sl-color-gray-6);
-    border-radius: 0.25rem;
     overflow-wrap: anywhere;
     user-select: all;
   }
@@ -368,7 +366,6 @@
     margin-top: 1.5rem;
     padding: 0.75rem 1rem;
     border: 1px solid var(--sl-color-gray-5);
-    border-radius: 0.5rem;
   }
   .quiz-all-reading summary {
     cursor: pointer;

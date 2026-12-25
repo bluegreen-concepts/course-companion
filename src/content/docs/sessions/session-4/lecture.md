@@ -8,7 +8,7 @@ Part of [Session 4: Anatomy of a front end](index.mdx).
 
 Think of a house:
 
-| | HTML | CSS | JavaScript |
+| Compare | HTML | CSS | JavaScript |
 | --- | --- | --- | --- |
 | It's the | structure | appearance | behaviour |
 | In a house | walls, rooms, doors | paint, furniture | light switches, doorbell |

@@ -1,6 +1,8 @@
 ---
 title: "Glossary"
 description: "The words you'll hear in this course and from engineers, in plain language."
+tableOfContents:
+  maxHeadingLevel: 2
 ---
 
 You don't need to memorise these. The aim is to recognise a word when someone uses it and know roughly where it fits. Words are grouped by the session where you'll meet them, so it's fine if the later ones mean nothing yet.

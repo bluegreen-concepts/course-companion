@@ -2,10 +2,11 @@
 import { defineConfig } from "astro/config";
 import starlight from "@astrojs/starlight";
 import relativeLinks from "astro-rehype-relative-markdown-links";
+import { sessions } from "./src/data/sessions.mjs";
 import { glossaryFile, glossaryLinks, readGlossary } from "./src/lib/glossary.mjs";
 
 // The sidebar links for one class session. The pages are in src/content/docs/sessions/.
-function session(number, name) {
+function session({ number, name }) {
   const page = (file) => `sessions/session-${number}${file}`;
   const isLast = number === 7;
   return {
@@ -34,6 +35,19 @@ function homeLinks() {
   return visit;
 }
 
+// Starlight makes every "You're done when" box a page landmark. A page can have a dozen, which
+// clutters the list that screen reader users jump around with. A note keeps the label without that.
+function quietBoxes() {
+  const visit = (node) => {
+    if (node.tagName === "aside" && [node.properties?.className ?? node.properties?.class].flat().join(" ").includes("starlight-aside")) {
+      node.tagName = "div";
+      node.properties.role = "note";
+    }
+    node.children?.forEach(visit);
+  };
+  return visit;
+}
+
 // Loads the hover box for glossary words on every page, and restarts the local
 // preview when a definition changes so every page picks it up.
 const glossary = {
@@ -41,7 +55,7 @@ const glossary = {
   hooks: {
     "astro:config:setup": ({ addWatchFile, injectScript }) => {
       addWatchFile(glossaryFile);
-      injectScript("page", 'import "/src/lib/glossary-popup.ts";');
+      injectScript("page", 'import "/src/lib/glossary-popup.ts"; import "/src/lib/scrollable-tables.ts";');
     },
   },
 };
@@ -58,6 +72,7 @@ export default defineConfig({
       [glossaryLinks, { definitions: readGlossary() }],
       [relativeLinks, { collectionBase: false, trailingSlash: "always" }],
       homeLinks,
+      quietBoxes,
     ],
   },
   integrations: [
@@ -65,33 +80,29 @@ export default defineConfig({
     starlight({
       title: "Course companion",
       description: "Setup, troubleshooting and help for PSYCH 350VC, Creating Digital Experiences with AI.",
-      customCss: ["./src/styles/custom.css"],
+      customCss: ["@fontsource-variable/archivo/index.css", "./src/styles/custom.css"],
+      // Prompts are sentences, so long lines wrap instead of scrolling sideways.
+      expressiveCode: { defaultProps: { wrap: true }, styleOverrides: { borderRadius: "0", frames: { shadowColor: "transparent" } } },
+      routeMiddleware: "./src/route-data.ts",
       // Adds the help button (search, then ask the assistant) to every page.
       components: { PageFrame: "./src/components/PageFrame.astro" },
-      editLink: {
-        baseUrl: "https://github.com/bluegreen-concepts/course-companion/edit/main/",
-      },
+      // Groups start closed. The one holding the current page opens by itself.
       sidebar: [
         // Shows up once the chat service has an address (see chat/README.md).
         ...(process.env.PUBLIC_CHAT_API ? [{ label: "Ask the course assistant", link: "/ask/" }] : []),
         {
           label: "Course outline",
+          collapsed: true,
           items: [
             { label: "All sessions", slug: "sessions" },
-            session(1, "Protect yourself"),
-            session(2, "Collaborate"),
-            session(3, "Go live"),
-            session(4, "Front end"),
-            session(5, "Content and data"),
-            session(6, "Test it"),
-            session(7, "Showcase"),
+            ...sessions.map(session),
           ],
         },
-        { label: "Get set up", items: [{ autogenerate: { directory: "setup" } }] },
-        { label: "Prompts", items: [{ autogenerate: { directory: "prompts" } }] },
-        { label: "Guides", items: [{ autogenerate: { directory: "guides" } }] },
+        { label: "Get set up", collapsed: true, items: [{ autogenerate: { directory: "setup" } }] },
+        { label: "Prompts", collapsed: true, items: [{ autogenerate: { directory: "prompts" } }] },
+        { label: "Guides", collapsed: true, items: [{ autogenerate: { directory: "guides" } }] },
         { label: "Glossary", link: "/glossary/" },
-        { label: "Troubleshooting", items: [{ autogenerate: { directory: "troubleshooting" } }] },
+        { label: "Troubleshooting", collapsed: true, items: [{ autogenerate: { directory: "troubleshooting" } }] },
       ],
     }),
   ],

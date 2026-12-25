@@ -63,9 +63,12 @@ test("answers, and records the real cost instead of the set-aside amount", async
 
 test("simultaneous messages can't go over the daily cap together", async () => {
   const { worst } = setup();
-  const model = fakeModel({ pauseMs: 100 });
+  // No answer finishes, and so gives budget back, until every message has been let in or refused.
+  const allDecided = Promise.withResolvers();
+  const model = fakeModel({ until: allDecided.promise });
   const chat = setup({ GLOBAL_DAILY_USD: String((worst * 3.5) / 1e6) }, model);
   const responses = await Promise.all(Array.from({ length: 40 }, () => chat.ask(question())));
+  allDecided.resolve();
   assert.equal(responses.filter((r) => r.status === 200).length, 3);
   assert.equal(model.calls.length, 3);
   assert.ok((await chat.totals()).day <= chat.config.globalDailyMicros);
@@ -74,8 +77,10 @@ test("simultaneous messages can't go over the daily cap together", async () => {
 
 test("simultaneous messages can't go over the weekly cap, and refused ones give the day back", async () => {
   const { worst } = setup();
-  const chat = setup({ GLOBAL_WEEKLY_USD: String((worst * 2.5) / 1e6) }, fakeModel({ pauseMs: 100 }));
+  const allDecided = Promise.withResolvers();
+  const chat = setup({ GLOBAL_WEEKLY_USD: String((worst * 2.5) / 1e6) }, fakeModel({ until: allDecided.promise }));
   const responses = await Promise.all(Array.from({ length: 20 }, () => chat.ask(question())));
+  allDecided.resolve();
   const ok = responses.filter((r) => r.status === 200);
   assert.equal(ok.length, 2);
   assert.deepEqual(await refusal(responses.find((r) => r.status !== 200)), [429, "global_weekly"]);

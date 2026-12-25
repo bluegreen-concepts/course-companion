@@ -35,8 +35,8 @@ export async function localStore() {
   };
 }
 
-// Stands in for Claude. `lookups` is the pages it opens, one list per lookup, before it answers. `usage` is what it reports; `fail` throws before or partway through.
-export function fakeModel({ text = "Hello there.", lookups = [], usage, fail, pauseMs = 0 } = {}) {
+// Stands in for Claude. `lookups` is the pages it opens, one list per lookup, before it answers. `usage` is what it reports; `fail` throws before or partway through. `until` is a promise it waits for before answering.
+export function fakeModel({ text = "Hello there.", lookups = [], usage, fail, pauseMs = 0, until } = {}) {
   const calls = [];
   return {
     calls,
@@ -60,6 +60,7 @@ export function fakeModel({ text = "Hello there.", lookups = [], usage, fail, pa
         return {
           async *[Symbol.asyncIterator]() {
             if (fail === "before") throw Object.assign(new Error("slow down"), { status: 429 });
+            await until;
             for (const word of text.split(/(?<= )/)) {
               if (pauseMs) await new Promise((resolve) => setTimeout(resolve, pauseMs));
               yield { type: "content_block_delta", delta: { type: "text_delta", text: word } };
