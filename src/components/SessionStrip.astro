@@ -1,0 +1,76 @@
+---
+// The seven sessions in a row, on the home page.
+import { sessions } from "../data/sessions.mjs";
+---
+
+<ol class="session-strip not-content" role="list">
+  {
+    sessions.map(({ number, name }) => (
+      <li>
+        <a href={`/sessions/session-${number}/`}>
+          <span class="visually-hidden">Session </span>
+          <span class="session-number">{number}</span>
+          <span>{name}</span>
+        </a>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .session-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    list-style: none;
+    padding: 2px 0 0 2px;
+  }
+  li {
+    margin: -2px 0 0 -2px;
+  }
+  a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    height: 100%;
+    padding: 0.75rem;
+    border: 2px solid var(--course-line);
+    color: var(--sl-color-white);
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+  }
+  a:hover {
+    background: var(--course-yellow);
+    color: var(--course-ink);
+  }
+  .session-number {
+    font-size: 2.75rem;
+    font-weight: 900;
+    line-height: 1;
+  }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* On a phone, a compact list instead of a tall stack of boxes. */
+  @media (max-width: 40rem) {
+    .session-strip {
+      grid-template-columns: 1fr;
+    }
+    a {
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 0.5rem;
+    }
+    .session-number {
+      width: 1.5rem;
+      font-size: 1.75rem;
+    }
+  }
+</style>

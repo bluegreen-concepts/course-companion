@@ -6,7 +6,7 @@ Part of [Session 5: Content, data, and what a front end can't do](index.mdx).
 
 ## Where files belong
 
-| | Where it lives | Why |
+| What | Where it lives | Why |
 | --- | --- | --- |
 | Code (HTML, CSS, JavaScript) | Your repo | Small, changes often, needs a history |
 | Small images | Your repo | Fine for a portfolio |
@@ -37,7 +37,7 @@ Sites often use someone else's code, called a **library** or a **dependency**. I
 
 Think of a restaurant:
 
-| | Front end | Back end | Database |
+| Where | Front end | Back end | Database |
 | --- | --- | --- | --- |
 | In a restaurant | Dining room, menu, waiter | Kitchen | Pantry and recipe book |
 | On the web | What you see in the browser | Code on a server | Where data is stored |

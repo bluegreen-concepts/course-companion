@@ -26,6 +26,14 @@ This repository is read by non-technical students in PSYCH 350VC, *Creating Digi
 - Sites deploy to GitHub Pages or Cloudflare Workers (static assets). Cloudflare Pages is the older Cloudflare option; don't teach it for new sites.
 - Students use the **Claude Desktop app** (the **Code** tab) on a **Claude Pro** plan, which each student buys.
 
+## Look
+
+The site shares the Poster slide theme (`slides/themes/poster.css` in coding_course): Archivo, black on white, flat red, yellow and blue, square corners, no shadows or gradients. All of it is in `src/styles/custom.css`.
+
+- Meet WCAG 2.2 AA in light and dark. Use the colour variables in `custom.css`, and don't show meaning by colour alone.
+- Show what most students need now, and link to the rest. Prefer a short list of links to a grid of cards.
+- The seven session names are in `src/data/sessions.mjs`; the sidebar and home page both use it.
+
 ## Structure
 
 Every page lives under `src/content/docs/` and becomes a page on the website (built with Astro Starlight; see the README).
@@ -45,8 +53,8 @@ Every page lives under `src/content/docs/` and becomes a page on the website (bu
   - `[branch](../glossary.md#branch)` links the word and shows its definition when a student points at it. Link a word the first time it matters on a page, not every time.
   - `**Branch:** [meaning](../glossary.md#branch "definition")` is replaced by the definition on the website.
   - The build stops if a page uses a word that isn't in the glossary. Renaming a heading changes its link, so search for the old one first.
-- `setup/`: one page per setup path.
+- `setup/`: one page per setup path. Keep every step visible; don't fold steps away.
 - `guides/`: short explainers that aren't setup steps or fixes (usage and tokens, costs).
-- `troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `troubleshooting/index.md`.
+- `troubleshooting/`: one file per symptom, named after what the student sees. Each file has: **What you see**, **Why it happens** (one or two sentences), **Fix**, and where it helps, **Ask Claude** (a prompt to paste). Add every new page to `troubleshooting/index.md`, as one link in the words the student sees.
 - `prompts/`: text students paste into Claude. Keep these self-contained; students may paste them before anything else works.
 - `sessions/`: the course outline. Each `session-N/` folder has an overview (`index.mdx`) and a page each for `reading`, `lecture`, `activities` and `homework`. The plan comes from the decks and `docs/course-skeleton.md` in coding_course, so change both. This site is public: leave out speaker notes, answers to activities and the live demos. Name a reading without a link until Seth approves it.
