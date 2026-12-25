@@ -31,5 +31,6 @@ We're making a template and an example, and we'll link them here.
 ## Also
 
 - Add this session's work to your build log.
+- Do the short [reading for session 4](../session-4/reading.md#before-class) before class. It covers HTML, CSS and JavaScript.
 - **Optional:** use your own domain. [Where to host your site](../../guides/where-to-host.md) explains what's involved.
 - **Extra credit:** add a favicon, the small picture on your site's browser tab.
