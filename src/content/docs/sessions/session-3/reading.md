@@ -10,4 +10,4 @@ These explain what happens between typing an address and seeing a page.
 2. Cloudflare, *What is DNS?* We'll add the link once it's checked.
 3. Cloudflare, *What is a CDN?* We'll add the link once it's checked.
 
-Already here: [Where to host your site](../../guides/where-to-host.md) compares GitHub Pages, Cloudflare and others.
+You don't need to choose a host before class. You'll research the options and decide in the first breakout.

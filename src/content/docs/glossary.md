@@ -125,6 +125,10 @@ A second folder that shows another branch of the same project, so two pieces of 
 
 ## Session 3: Putting a site online
 
+### Alt text
+
+A short description of an image, for people who can't see it. Screen readers say it aloud.
+
 ### Browser
 
 The app you use to visit websites, like Chrome, Safari, Edge or Firefox.
