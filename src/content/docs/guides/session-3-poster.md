@@ -13,7 +13,7 @@ Not yet confirmed in a dry run: the prompts and the Cloudflare screens. If your 
 
 ## Before you start
 
-You're in a group of three or four. Pick a **poster owner**, who needs a free Cloudflare account and a GitHub account. Someone who chose Cloudflare in the first breakout is a good pick. If nobody has a Cloudflare account, make one at [dash.cloudflare.com](https://dash.cloudflare.com/).
+You're in a group of three or four. Pick a **poster owner**, who needs a free Cloudflare account and a GitHub account. Someone who chose Cloudflare in the first breakout is a good pick. If nobody has a Cloudflare account, make one at `dash.cloudflare.com`.
 
 ## Step 1: Agree on the facts and set up
 
@@ -54,7 +54,7 @@ Last, give each person a **different direction**, such as "1950s school gym", "n
     Commit both to main and push. Then tell me in plain language what the second file does.
     ````
 
-4. In the [Cloudflare dashboard](https://dash.cloudflare.com/), go to **Workers & Pages**, then **Create application**, then **GitHub**. If you're asked which repos Cloudflare can see, choose only `dance-poster`.
+4. In the Cloudflare dashboard (`dash.cloudflare.com`), go to **Workers & Pages**, then **Create application**, then **GitHub**. If you're asked which repos Cloudflare can see, choose only `dance-poster`.
 5. Pick `dance-poster`, leave the settings as they are, and choose **Save and Deploy**.
 6. Open your new project's **Settings**, then **Build**, then **Branch control**. Check that **Enable Preview Builds** is on.
 
