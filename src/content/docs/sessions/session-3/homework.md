@@ -30,6 +30,7 @@ We're making a template and an example, and we'll link them here.
 
 ## Also
 
+- Make a small change to your live site, push it, and watch it update. On GitHub, look at the **Actions** tab. On Cloudflare, look at **Deployments**.
 - Add this session's work to your build log.
 - Do the short [reading for session 4](../session-4/reading.md#before-class) before class. It covers HTML, CSS and JavaScript.
 - **Optional:** use your own domain. [Where to host your site](../../guides/where-to-host.md) explains what's involved.
