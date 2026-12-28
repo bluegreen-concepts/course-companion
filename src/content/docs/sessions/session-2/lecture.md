@@ -48,6 +48,13 @@ If you've ever saved `draft4_final_final.doc`, you've tracked versions by hand. 
 
 [Git and GitHub in plain words](../../guides/git-in-plain-words.md) explains each one in more detail.
 
+## Auto mode: Claude asks you less
+
+- In **Manual**, Claude asks and you approve. That's what you've used so far.
+- In **Auto**, a second AI checks for risky actions and blocks them, and you check the result.
+
+You'll try **Auto** in the lab once your game is saved on main, so there's a safe version to go back to. It lowers the risk but doesn't remove it. New sessions may already start in **Auto**, so look at the mode before your first message. We compare the two properly in [session 4](../session-4/lecture.md#auto-mode-whos-checking).
+
 ## Public means public
 
 Anyone can read a public repo, and its history keeps every old version, even after you delete a file. So no passwords and no personal details go in.

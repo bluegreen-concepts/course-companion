@@ -51,6 +51,10 @@ A small piece of text the AI reads or writes, roughly a word or part of a word. 
 
 [Git and GitHub in plain words](guides/git-in-plain-words.md) explains when you'd use each of the Git words.
 
+### Auto mode
+
+A setting where Claude works without asking you at each step, while a second AI checks for risky actions and blocks them. You still check the result.
+
 ### Branch
 
 A separate line of work that starts from a saved version of the project, where you can try something without touching the version that works.
@@ -94,6 +98,10 @@ What happens when two branches changed the same lines, and Git needs a person to
 ### Path
 
 The written directions to a file or folder, like `Documents/my-site/index.html`.
+
+### Permission mode
+
+The setting that decides how much Claude can do before it asks you. Manual asks at each step, Plan only proposes, and Auto lets a second AI do the checking.
 
 ### Pull
 
@@ -177,6 +185,10 @@ A full web address, like `https://yourname.github.io/my-site/`.
 
 ## Session 4: From idea to MVP
 
+### Acceptance criteria
+
+The list of checks that says a piece of work is done. Each one can be tested, like "every button works with the keyboard".
+
 ### CLAUDE.md
 
 A file of instructions in your project folder that Claude reads at the start of every conversation.
@@ -214,6 +226,10 @@ The language that makes a web page do things, like opening a menu or keeping sco
 ### MVP
 
 The smallest version of something that's still useful to a real person. It's short for minimum viable product.
+
+### Off the shelf
+
+Ready-made by someone else, instead of built by you. A template, a library and a form service are all off the shelf.
 
 ### Placeholder
 
