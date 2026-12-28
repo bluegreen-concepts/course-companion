@@ -28,6 +28,10 @@ A goal does:
 
 For each thing you want to build, ask: if I take this away, does the goal still work? If it does, put it on a **not now** list. That isn't "no", it's "later".
 
+## Build it, borrow it, or skip it?
+
+Before you build something, ask whether someone already has. A template, a library or a service can save you days. Each one costs you something too: money, control, your visitors' data, or work to remove it later. Claude will happily build whatever you ask for, so ask it for ready-made options first, then check the official page yourself.
+
 ## What don't you know that you don't know?
 
 | Kind of knowing | On your portfolio |
@@ -63,6 +67,36 @@ This is called **progressive disclosure**: show a little first, and the rest whe
 In **Plan** mode, Claude reads your files and proposes a plan, and you approve it before it builds. Fixing a plan takes one sentence. Fixing a finished page takes an evening.
 
 After each piece, look at the site yourself. Then compare it with your plan, not with your last message. If the goal has changed, change the plan first.
+
+## Two ways to steer
+
+| | Small steps | One goal with checks |
+| --- | --- | --- |
+| You say | The next change | What "done" looks like |
+| Who checks | You, every time | Claude tests it, then you do |
+| Good when | You're still finding out what you want | You can write down what done means |
+| Watch for | Losing the big picture | A finish line that misses something |
+
+Most real work mixes them. Many people start with small steps, then write a goal once they know what they want.
+
+A goal needs a finish line you can test. "Make a nice projects page" can't be tested. "The count always matches what's showing" can. A list of checks like that is called [acceptance criteria](../../glossary.md#acceptance-criteria).
+
+## Auto mode: who's checking?
+
+You tried [auto mode](../../glossary.md#auto-mode) in session 2. In **Manual**, you approve each step, but people stop reading when there are many. In **Auto**, a second AI checks for risky actions and blocks them.
+
+In [a test Anthropic ran in 2026](https://claude.com/blog/auto-mode-default-in-claude-code), people caught about 14% of dangerous commands and auto mode caught 89%. *Grain of salt: Anthropic was testing its own product in a staged setup, and auto mode still missed about 1 in 10.*
+
+Before you pick **Auto**:
+
+1. The goal is clear, with checks.
+2. Your work is committed, so you can go back.
+3. The folder holds nothing private.
+4. You've said what's off limits, such as "Don't push until I've looked".
+
+If one is missing, stay on **Manual**. Either way, you check the result. Auto mode looks for risky actions, not for a bad page.
+
+*Facts about auto mode last checked: December 28, 2026.*
 
 ## Three languages, one page
 

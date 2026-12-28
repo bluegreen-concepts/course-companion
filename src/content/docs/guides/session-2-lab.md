@@ -107,6 +107,12 @@ The folders are called `tic-tac-toe`, `snake` and `memory-match`.
 
 About 15 minutes. **Branch:** [meaning](../glossary.md#branch "definition")
 
+This is a good place to try [auto mode](../glossary.md#auto-mode), because your working game is saved on **main**:
+
+1. Start a **new session** in your game folder.
+2. Set the permission mode to **Auto**. Claude asks you less, and a second AI checks for risky actions.
+3. If you'd rather keep approving each step, or you can't see **Auto**, stay on **Manual**. The lab works either way.
+
 Each partner makes three:
 
 ```text
@@ -128,9 +134,11 @@ Show each other all six, then pick one together.
 The branch menu on your repo's github.com page lists **main** and six themes, and you've agreed on a favourite.
 :::
 
+The Auto mode steps are not yet confirmed in a dry run.
+
 ## Step 5: Polish the theme and add the mechanic
 
-About 15 minutes. You work **at the same time**, on different branches.
+About 15 minutes. You work **at the same time**, on different branches. Set the permission mode back to **Manual** first, because these are small changes you'll want to watch.
 
 **One partner polishes the winning theme:**
 

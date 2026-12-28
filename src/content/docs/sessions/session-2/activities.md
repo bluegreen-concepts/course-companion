@@ -21,7 +21,7 @@ This is most of the session. You and a partner build one small game in one share
 The path is:
 
 1. **Land** one simple game that works.
-2. **Explore** six themes on six branches.
+2. **Explore** six themes on six branches, and try **Auto** mode.
 3. **Extend** it: polish one theme, and add one new feature.
 4. **Merge** both, and settle the conflict.
 

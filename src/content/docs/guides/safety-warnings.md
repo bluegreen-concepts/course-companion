@@ -12,11 +12,13 @@ Fake websites, ads and emails are now cheap to make and look just like the real 
 
 ## 1. Read before you approve
 
-In the course setup, Claude's **permission mode** is set to **Manual**. That means Claude asks before it changes a file or runs a command, and you say yes or no.
+In the course setup, Claude's **permission mode** is set to **Manual**. That means Claude asks before it changes a file or runs a command, and you say yes or no. New sessions may start in **Auto** instead, so check the mode before your first message.
 
 - Read what Claude is asking to do before you say yes.
 - If you can't say what a step does, ask Claude: *"What will this do, in plain words?"*
 - Saying yes without reading is called a **[blind approval](../glossary.md#blind-approval)**. It's the habit that makes every other risk on this page worse.
+
+You'll try **[auto mode](../glossary.md#auto-mode)** in session 2 and look at it more closely in session 4. There, a second AI checks for risky actions instead of asking you. Anthropic says it [doesn't guarantee safety](https://code.claude.com/docs/en/permission-modes), so commit your work first, keep private files out of the folder, and check the result yourself.
 
 ## 2. Convenience often costs security
 
@@ -25,7 +27,7 @@ Every shortcut that removes friction also removes a check.
 | The convenient choice | What it removes | The safer default |
 |---|---|---|
 | "Always allow" a command so Claude stops asking | Your chance to notice when that command is used for something else | Allow once, until you understand what it does |
-| A permission mode that approves everything automatically | Every check at once | Stay on **Manual** for this course |
+| **Bypass permissions**, a mode that skips almost every check | Both your check and the second AI's | Never use it in this course. Use **Manual**, or **Auto** once we've covered it in class |
 | Connecting every app Claude offers, with every access it asks for | Your control over what Claude can reach | Connect only what this project needs, and remove what you stop using |
 
 Start with the least access, and widen it only on purpose.
@@ -69,7 +71,7 @@ These happened in 2026. They're worth reading because each one started with some
 
 ## The short version
 
-1. Read before you approve.
+1. Read before you approve, and know which permission mode you're in.
 2. Least access: allow once, not always.
 3. Nothing private in your project folder.
 4. Watch for actions you didn't ask for.
